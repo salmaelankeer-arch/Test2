@@ -1,1317 +1,253 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نادي الفيزياء | PHYSICS CLUB</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        petroleum: {
-                            DEFAULT: '#075663',
-                            dark: '#043841',
-                            light: '#0c7385',
-                            subtle: '#e6f2f4'
-                        },
-                        orange: {
-                            DEFAULT: '#F47721',
-                            dark: '#d65f0e',
-                            light: '#ff9042',
-                            subtle: '#fef1e8'
-                        },
-                        offwhite: '#FFFDF7'
-                    },
-                    fontFamily: {
-                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FFFDF7;
-            color: #1f2937;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        .physics-glow {
-            box-shadow: 0 0 15px rgba(244, 119, 33, 0.25);
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFFDF7;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #075663;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #F47721;
-        }
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #print-area, #print-area * {
-                visibility: visible;
-            }
-            #print-area {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفصل الرابع والسادس: الذاكرة الرئيسية والقرص الصلب</title>
+<style>
+:root{--ok:#16a34a;--bad:#e11d48;--r:18px}
+html[data-theme=light][data-pal=ocean]{--g1:#dff4fb;--g2:#e3f8ee;--g3:#cfeff0;--card:rgba(255,255,255,.88);--ink:#0f2a35;--muted:#4f6b75;--pri:#0284c7;--pri2:#10b981;--line:#bfe0e6;--chip:#ffffff;--on:#d9f3f1;--okbg:#e3f8ea;--badbg:#ffe8ec;--fb:#f0faf9;--mt:#fff3d6;--mtink:#7a4b00;--pg:#fff7dc;--shadow:rgba(2,132,199,.15)}
+html[data-theme=dark][data-pal=ocean]{--g1:#04161f;--g2:#06302f;--g3:#08283a;--card:rgba(10,36,46,.86);--ink:#e6f6f6;--muted:#93b8bd;--pri:#38bdf8;--pri2:#34d399;--line:#1d4a55;--chip:#0c2f3a;--on:#0f4350;--okbg:#0b3a2a;--badbg:#431322;--fb:#0b2c36;--mt:#3b2f0d;--mtink:#fcd98a;--pg:#33290f;--shadow:rgba(0,0,0,.45)}
+html[data-theme=light][data-pal=royal]{--g1:#e6e9ff;--g2:#f1e6ff;--g3:#dfe4fb;--card:rgba(255,255,255,.9);--ink:#1a1b4b;--muted:#5b5e8a;--pri:#3730a3;--pri2:#9333ea;--line:#d3d6f4;--chip:#ffffff;--on:#ebe6fd;--okbg:#e3f8ea;--badbg:#ffe8ec;--fb:#f3f1ff;--mt:#fff3d6;--mtink:#7a4b00;--pg:#fff7dc;--shadow:rgba(67,56,202,.16)}
+html[data-theme=dark][data-pal=royal]{--g1:#080b24;--g2:#1c0d3d;--g3:#0f1440;--card:rgba(20,18,58,.88);--ink:#ececff;--muted:#a5a8d6;--pri:#818cf8;--pri2:#c084fc;--line:#34347a;--chip:#1a1a4d;--on:#2a2670;--okbg:#0d3a2b;--badbg:#45122a;--fb:#16164a;--mt:#3b2f0d;--mtink:#fcd98a;--pg:#33290f;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:var(--ink);min-height:100vh;line-height:1.75;background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g3)) fixed;transition:background .4s,color .3s;position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260' fill='none' stroke='%2388a' stroke-opacity='.22' stroke-width='1.5'><path d='M0 40h60l20 20h50M0 120h40l16-16h70l20 20h40M260 70h-50l-18 18h-40M260 190h-70l-20-20h-60l-20 20H0M80 0v50M170 260v-60M220 0v40l-20 20'/><circle cx='60' cy='40' r='4'/><circle cx='130' cy='60' r='4'/><circle cx='126' cy='104' r='4'/><circle cx='192' cy='88' r='4'/><circle cx='170' cy='200' r='4'/><circle cx='80' cy='50' r='4'/><rect x='100' y='130' width='40' height='40' rx='4'/></svg>")}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--pri) 22%,transparent),transparent 45%),radial-gradient(circle at 90% 85%,color-mix(in srgb,var(--pri2) 22%,transparent),transparent 45%)}
+header,main{position:relative;z-index:1}
+header{background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:0 6px 24px var(--shadow);position:sticky;top:0;z-index:5}
+header h1{font-size:1.05rem;margin:0;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+.hb{display:flex;gap:6px;flex-wrap:wrap}
+header button{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:5px 11px;font:inherit;font-size:.88rem;cursor:pointer;backdrop-filter:blur(4px)}
+header button:hover{background:rgba(255,255,255,.35)}
+main{max-width:780px;margin:0 auto;padding:16px}
+.card{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 10px 30px var(--shadow);margin-bottom:14px;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{margin:.2em 0 .6em;font-size:1.15rem}
+.hero{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px;box-shadow:0 10px 30px var(--shadow);overflow:hidden;position:relative}
+.hero svg{flex:none;width:92px;height:92px}
+.hero h2{color:#fff;margin:0 0 4px;font-size:1.25rem}
+.hero p{margin:0;opacity:.95;font-size:.95rem}
+.hero:after{content:"";position:absolute;left:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+.lbl{font-weight:700;margin:14px 0 8px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--chip);border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer;color:var(--ink);transition:.15s}
+.chip:hover:not([disabled]){transform:translateY(-1px);border-color:var(--pri)}
+.chip.on{border-color:var(--pri);background:var(--on);color:var(--pri);font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 20%,transparent)}
+.chip[disabled]{opacity:.4;cursor:not-allowed}
+.modes{display:grid;gap:8px}
+.mode{border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;background:var(--chip);text-align:right;font:inherit;color:var(--ink);transition:.15s}
+.mode:hover{border-color:var(--pri)}
+.mode.on{border-color:var(--pri);background:var(--on);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 20%,transparent)}
+.mode small{display:block;color:var(--muted)}
+.btn{display:inline-block;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(120deg,var(--pri),var(--pri2));box-shadow:0 6px 16px var(--shadow);transition:.15s}
+.btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.07)}
+.btn.sec{background:transparent;color:var(--pri);border:2px solid var(--pri);box-shadow:none}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .4s;border-radius:99px}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);margin:8px 0 12px}
+.tag{display:inline-block;background:var(--on);color:var(--pri);border-radius:8px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.q{font-size:1.12rem;font-weight:700;margin:4px 0 14px;white-space:pre-line}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:right;border:2px solid var(--line);background:var(--chip);border-radius:14px;padding:11px 13px;margin-bottom:9px;font:inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.opt:hover:not([disabled]){border-color:var(--pri);transform:translateX(-3px)}
+.opt b{background:var(--on);color:var(--pri);min-width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:.9rem}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt.no b{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:12px 14px;margin-top:6px;background:var(--fb);border:1px solid var(--line);animation:rise .3s}
+.fb .h{font-weight:800;margin-bottom:4px}
+.fb .h.ok{color:var(--ok)}.fb .h.no{color:var(--bad)}
+.cheer{font-weight:700;margin:2px 0 6px;color:var(--pri)}
+.pg{display:inline-block;margin-top:6px;background:var(--pg);border:1px solid #e3c96a55;border-radius:8px;padding:1px 10px;font-size:.85rem}
+.mt{margin-top:6px;color:var(--mtink);background:var(--mt);border-radius:8px;padding:4px 10px}
+.score{font-size:3.2rem;font-weight:800;text-align:center;margin:6px 0;background:linear-gradient(120deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.trophy{font-size:3.4rem;animation:pop .8s ease}
+@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.2) rotate(6deg)}100%{transform:scale(1);opacity:1}}
+.center{text-align:center}
+.miss{border-right:5px solid var(--bad);padding:10px 12px;background:var(--fb);border-radius:10px;margin-bottom:10px}
+.miss .a{color:var(--ok);font-weight:700}
+.badge{background:var(--bad);color:#fff;border-radius:99px;padding:0 9px;font-size:.85rem;margin-right:6px}
+.modal{position:fixed;inset:0;background:rgba(5,8,30,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;width:100%;margin:0}
+.muted{color:var(--muted)}
+#toast{position:fixed;top:70px;left:50%;transform:translate(-50%,-30px);background:linear-gradient(120deg,var(--pri),var(--pri2));color:#fff;padding:10px 20px;border-radius:99px;font-weight:700;box-shadow:0 10px 30px var(--shadow);opacity:0;transition:.4s;z-index:20;pointer-events:none;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(max-width:480px){main{padding:10px}.card{padding:14px}.q{font-size:1.02rem}.hero svg{width:64px;height:64px}header h1{font-size:.95rem}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-orange selection:text-white">
-
-    <!-- Header / Navigation Bar -->
-    <header class="bg-petroleum text-white sticky top-0 z-40 shadow-md border-b-2 border-orange">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <div onclick="renderMainContent('main')" class="flex items-center gap-2.5 cursor-pointer group select-none">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-orange flex items-center justify-center text-white text-xl sm:text-2xl font-bold shadow-md transition-transform transform group-hover:scale-105">
-                    <i class="fa-solid fa-atom"></i>
-                </div>
-                <div>
-                    <h1 class="text-base sm:text-xl font-bold tracking-wide group-hover:text-orange-light transition-colors leading-tight">نادي الفيزياء</h1>
-                    <p class="text-[10px] sm:text-xs text-orange tracking-wider font-semibold">PHYSICS CLUB</p>
-                </div>
-            </div>
-
-            <div id="header-user-status" class="flex items-center gap-2 sm:gap-4">
-                <button onclick="openLoginModal()" class="px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-lg bg-orange hover:bg-orange-dark text-white font-semibold text-xs sm:text-sm transition-all shadow-md flex items-center gap-1.5 sm:gap-2">
-                    <i class="fa-solid fa-right-to-bracket"></i>
-                    <span>تسجيل الدخول</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Container -->
-    <main id="app-container" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
-    </main>
-
-    <!-- Modal System (Login) -->
-    <div id="modal-backdrop" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div id="modal-content" class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-petroleum/20 transform transition-all scale-95 opacity-0">
-            <div class="bg-petroleum text-white p-4 sm:p-5 flex justify-between items-center relative">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-user-shield text-orange text-xl sm:text-2xl"></i>
-                    <h3 class="text-base sm:text-lg font-bold" id="modal-title">تسجيل الدخول إلى حسابك</h3>
-                </div>
-                <button onclick="closeModal()" class="text-white/80 hover:text-orange text-xl transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="p-4 sm:p-6">
-                <div class="flex bg-petroleum-subtle p-1 rounded-xl mb-4 sm:mb-6">
-                    <button id="role-btn-student" onclick="switchLoginRole('student')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-white bg-petroleum shadow">
-                        <i class="fa-solid fa-user-graduate ml-1.5"></i>طالب
-                    </button>
-                    <button id="role-btn-teacher" onclick="switchLoginRole('teacher')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-600 hover:text-petroleum">
-                        <i class="fa-solid fa-chalkboard-user ml-1.5"></i>مدرس
-                    </button>
-                </div>
-
-                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3 sm:space-y-4">
-                    <input type="hidden" id="login-role" value="student">
-                    
-                    <div>
-                        <label class="block text-xs font-bold text-petroleum mb-1" id="username-label">اسم المستخدم أو كود الطالب</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
-                                <i class="fa-solid fa-user text-xs sm:text-sm"></i>
-                            </span>
-                            <input type="text" id="login-username" required class="w-full pr-9 pl-3 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-petroleum outline-none text-xs sm:text-sm transition-all" placeholder="أدخل اسم المستخدم">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-petroleum mb-1">كلمة المرور</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
-                                <i class="fa-solid fa-lock text-xs sm:text-sm"></i>
-                            </span>
-                            <input type="password" id="login-password" required class="w-full pr-9 pl-3 py-2 sm:py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-petroleum outline-none text-xs sm:text-sm transition-all" placeholder="••••••••">
-                        </div>
-                    </div>
-
-                    <div id="login-error" class="hidden text-xs text-red-600 bg-red-50 p-2.5 rounded-lg border border-red-200 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-exclamation"></i>
-                        <span id="login-error-text">بيانات الدخول غير صحيحة.</span>
-                    </div>
-
-                    <button type="submit" class="w-full py-2.5 sm:py-3 bg-orange hover:bg-orange-dark text-white font-bold text-xs sm:text-sm rounded-lg transition-all shadow-md flex items-center justify-center gap-2">
-                        <span>الدخول للمنصة</span>
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </button>
-                </form>
-
-                <div class="mt-4 pt-3 border-t text-center text-[11px] text-gray-500">
-                    <p class="font-bold mb-1">حساب المعلم التجريبي (الدخول الافتراضي):</p>
-                    <span class="bg-gray-100 px-2 py-0.5 rounded font-mono text-petroleum">tch.amr / 123456</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Add Student Modal (Teacher) -->
-    <div id="add-student-modal" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-petroleum/20 p-4 sm:p-6 space-y-4">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="font-bold text-base sm:text-lg text-petroleum"><i class="fa-solid fa-user-plus text-orange ml-2"></i>إضافة طالب جديد للمنصة</h3>
-                <button onclick="closeAddStudentModal()" class="text-gray-400 hover:text-orange text-xl"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="handleSaveNewStudent(event)" class="space-y-3 text-xs sm:text-sm">
-                <div>
-                    <label class="block font-bold text-petroleum mb-1">اسم الطالب رباعي:</label>
-                    <input type="text" id="new-std-name" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-petroleum outline-none" placeholder="أدخل اسم الطالب الكامل">
-                </div>
-                <div>
-                    <label class="block font-bold text-petroleum mb-1">اسم المستخدم / كود الطالب (للدخول):</label>
-                    <input type="text" id="new-std-username" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-petroleum outline-none" placeholder="مثال: std.ahmed">
-                </div>
-                <div>
-                    <label class="block font-bold text-petroleum mb-1">كلمة المرور:</label>
-                    <input type="text" id="new-std-pass" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-petroleum outline-none" placeholder="أدخل كلمة المرور">
-                </div>
-                <div>
-                    <label class="block font-bold text-petroleum mb-1">المجموعة / الصف الدراسي:</label>
-                    <input type="text" id="new-std-group" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-petroleum outline-none" placeholder="مثال: الصف الثالث الثانوي - مجموعة أ">
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeAddStudentModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg font-bold">إلغاء</button>
-                    <button type="submit" class="px-5 py-2 bg-orange text-white rounded-lg font-bold shadow hover:bg-orange-dark">إضافة الطالب وتأكيد الحساب</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Add Question Modal (Teacher) -->
-    <div id="add-question-modal" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto border border-petroleum/20 p-4 sm:p-6 space-y-4">
-            <div class="flex justify-between items-center border-b pb-3">
-                <h3 class="font-bold text-base sm:text-lg text-petroleum"><i class="fa-solid fa-plus-circle text-orange ml-2"></i>إضافة سؤال جديد لبنك الأسئلة</h3>
-                <button onclick="closeAddQuestionModal()" class="text-gray-400 hover:text-orange text-xl"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="handleSaveNewQuestion(event)" class="space-y-3 text-xs sm:text-sm">
-                <div>
-                    <label class="block font-bold text-petroleum mb-1">نوع السؤال:</label>
-                    <select id="new-q-type" onchange="toggleQuestionTypeInputs()" class="w-full p-2 border rounded-lg outline-none bg-white">
-                        <option value="mcq">اختيار من متعدد (MCQ)</option>
-                        <option value="essay">سؤال مقالي (Essay)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block font-bold text-petroleum mb-1">نص السؤال الفيزيائي:</label>
-                    <textarea id="new-q-text" required rows="2" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-petroleum outline-none" placeholder="اكتب نص السؤال بدقة..."></textarea>
-                </div>
-                
-                <!-- MCQ Fields -->
-                <div id="mcq-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-                    <div>
-                        <label class="block font-bold text-petroleum mb-1">الخيار 1 (صحيح):</label>
-                        <input type="text" id="new-q-opt0" class="w-full p-2 border border-green-300 bg-green-50/30 rounded-lg outline-none" placeholder="الخيار الصحيح">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-petroleum mb-1">الخيار 2 (خطأ):</label>
-                        <input type="text" id="new-q-opt1" class="w-full p-2 border rounded-lg outline-none" placeholder="خيار خاطئ">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-petroleum mb-1">الخيار 3 (خطأ):</label>
-                        <input type="text" id="new-q-opt2" class="w-full p-2 border rounded-lg outline-none" placeholder="خيار خاطئ">
-                    </div>
-                    <div>
-                        <label class="block font-bold text-petroleum mb-1">الخيار 4 (خطأ):</label>
-                        <input type="text" id="new-q-opt3" class="w-full p-2 border rounded-lg outline-none" placeholder="خيار خاطئ">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
-                    <div>
-                        <label class="block font-bold text-petroleum mb-1">المهارة المستهدفة:</label>
-                        <select id="new-q-skill" class="w-full p-2 border rounded-lg outline-none bg-white">
-                            <option value="sk1">فهم المفاهيم الفيزيائية</option>
-                            <option value="sk2">اختيار القانون المناسب</option>
-                            <option value="sk3">التعويض الرياضي والوحدات</option>
-                            <option value="sk4">تفسير الرسم البياني والظواهر</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block font-bold text-petroleum mb-1">نوع الخطأ المحتمل (للتغذية التفسيرية):</label>
-                        <select id="new-q-errtype" class="w-full p-2 border rounded-lg outline-none bg-white">
-                            <option value="فهم المفهوم">فهم المفهوم</option>
-                            <option value="اختيار القانون">اختيار القانون</option>
-                            <option value="التعويض">التعويض الحسابي</option>
-                            <option value="تفسير ظاهرة/رسم بياني">تفسير الرسم البياني</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block font-bold text-petroleum mb-1">التغذية التفسيرية والعلاجية الشاملة:</label>
-                    <textarea id="new-q-explanation" required rows="2" class="w-full p-2.5 border rounded-lg outline-none" placeholder="توضيح التعليل الفيزيائي وخطوات الحل النموذجية والمسار العلاجي..."></textarea>
-                </div>
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeAddQuestionModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg font-bold">إلغاء</button>
-                    <button type="submit" class="px-5 py-2 bg-orange text-white rounded-lg font-bold shadow hover:bg-orange-dark">حفظ السؤال بالبنك</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Parent Report View Modal -->
-    <div id="parent-report-modal" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-petroleum/20 p-4 sm:p-6">
-            <div class="flex justify-between items-center border-b pb-3 mb-4">
-                <div>
-                    <h2 class="text-base sm:text-xl font-bold text-petroleum">تقرير ولي الأمر المعتمد | Physics Club</h2>
-                    <p class="text-[11px] sm:text-xs text-gray-500">منصة نادي الفيزياء - متابعة التطور والأداء</p>
-                </div>
-                <button onclick="closeParentReport()" class="text-gray-400 hover:text-orange text-2xl">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div id="parent-report-content"></div>
-        </div>
-    </div>
-
-    <!-- Remedial & Games Interactive Modal -->
-    <div id="interactive-modal" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border-2 border-orange p-4 sm:p-6">
-            <div id="interactive-modal-content"></div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="bg-petroleum text-white text-xs py-4 sm:py-6 border-t-4 border-orange">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-3 text-center md:text-right">
-            <div class="flex items-center justify-center gap-2">
-                <i class="fa-solid fa-atom text-orange text-base sm:text-lg"></i>
-                <span class="font-bold">نادي الفيزياء | PHYSICS CLUB</span>
-                <span class="text-gray-400 text-[10px] sm:text-xs">© 2026</span>
-            </div>
-            <div class="flex flex-wrap justify-center gap-3 text-gray-300 text-[11px] sm:text-xs">
-                <span onclick="alert('منصة نادي الفيزياء هي منصة تعليمية تفاعلية للفيزياء التكيفية')" class="hover:text-orange cursor-pointer">من نحن</span>
-                <span>•</span>
-                <span onclick="alert('شروط الخدمة متاحة لكافة الطلاب المسجلين بالمجموعات')" class="hover:text-orange cursor-pointer">الشروط والأحكام</span>
-                <span>•</span>
-                <span onclick="alert('الدعم الفني متاح 24/7 عبر مسؤول المادة')" class="hover:text-orange cursor-pointer">الدعم التعليمي</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- MAIN JAVASCRIPT LOGIC -->
-    <script>
-        /**
-         * INITIALIZATION & RESET STATE MANAGEMENT
-         */
-        const DB_KEY = 'PHYSICS_CLUB_STATE_V3';
-
-        // 30 Complete Physics Questions (MCQ + Essay) with Remedial & Explanatory Feedback
-        const full30Questions = [
-            { id: 'q1', type: 'mcq', text: 'إذا زاد طول موصل معدني منتظم المقطع إلى ضعف قيمته مع ثبوت درجة الحرارة، فإن مقاومته النوعية:', options: ['تظل ثابته كما هي', 'تزداد للضعف', 'تقل للنصف', 'تزداد لأربعة أمثال'], correctIndex: 0, skillId: 'sk1', correctExplanation: 'المقاومة النوعية صفة مميزة للمادة تعتمد فقط على نوع المادة ودرجة الحرارة ولا تتأثر بالأبعاد الهندسية.', optionExplanations: ['صحيح: تظل ثابتة لثبات نوع المادة والحرارة.', 'خطأ: طول الموصل يغير المقاومة R وليس المقاومة النوعية.', 'خطأ: لا تقل المقاومة النوعية بتغير الطول.', 'خطأ: الخلط بين المقاومة الكهربية R والمقاومة النوعية.'], errorType: 'فهم المفهوم' },
-            { id: 'q2', type: 'mcq', text: 'في دائرة كهربائية بسيطة، إذا تضاعفت شدة التيار المار في مقاومة أومية ثابته، فإن القدرة المستهلكة في المقاومة:', options: ['تزداد لأربعة أمثالها', 'تزداد للضعف', 'تقل للنصف', 'تظل ثابتة'], correctIndex: 0, skillId: 'sk2', correctExplanation: 'القدرة المستهلكة تتناسب طردياً مع مربع شدة التيار (P = I² × R) عند ثبوت المقاومة.', optionExplanations: ['صحيح: P تتناسب مع I² فعند مضاعفة التيار تزداد القدرة 4 مرات.', 'خطأ: افترضت علاقة خطية P = I × R بدون تربيع.', 'خطأ: تناسب عكسي غير صحيح.', 'خطأ: القدرة تتغير بتغير شدة التيار.'], errorType: 'اختيار القانون' },
-            { id: 'q3', type: 'mcq', text: 'سلك مقاومته 8 أوم تم تشكيله على هيئة حلقة مغلقة، وتوصيل قطريها بمصدر جهده 4 فولت. احسب شدة التيار الكلي:', options: ['2 أمبير', '1 أمبير', '4 أمبير', '0.5 أمبير'], correctIndex: 0, skillId: 'sk3', correctExplanation: 'تنقسم الحلقة لنصفين متوازيين كل منهما 4 أوم، المقاومة المكافئة Req = 2 أوم، التيار I = V/Req = 4/2 = 2 أمبير.', optionExplanations: ['صحيح: R1=4Ω, R2=4Ω توازي = 2Ω -> I = 4/2 = 2A.', 'خطأ: الحساب على المقاومة الإجمالية 4 أوم دون توازي.', 'خطأ: خطأ في التعويض الرياضي.', 'خطأ: قسمة غير صحيحة للجهد على المقاومة.'], errorType: 'التعويض' },
-            { id: 'q4', type: 'mcq', text: 'أي الرسوم البيانية التالية يمثل العلاقة الصحيحة بين فرق الجهد V وشدة التيار I لموصل أومي عند ثبوت الحرارة؟', options: ['علاقة خطية طردية تمر بالنقطة (0,0)', 'علاقة عكسية منحنية', 'خط أفقي ثابت', 'علاقة جيبية متذبذبة'], correctIndex: 0, skillId: 'sk4', correctExplanation: 'قانون أوم V = I × R يمثل بيانيًا بخط مستقيم يمر بأصل الإحداثيات وميله يمثل المقاومة R.', optionExplanations: ['صحيح: قانون أوم يمثل علاقة طردية خطية.', 'خطأ: العلاقة ليست عكسية.', 'خطأ: الخط الأفقي يعني ثبوت الجهد بغض النظر عن التيار.', 'خطأ: العلاقة الجيبية تمثل التيار المتردد.'], errorType: 'تفسير ظاهرة/رسم بياني' },
-            { id: 'q5', type: 'essay', text: 'علل فيزيائياً: تزداد مقاومة الموصلات المعدنية بزيادة درجة حرارتها.', options: [], correctIndex: -1, skillId: 'sk1', correctExplanation: 'بزيادة درجة الحرارة تزداد سعة وسرعة اهتزاز ذرات الموصل، فيزداد معدل تصادم الإلكترونات مع الذرات مما يزيد المقاومة.', optionExplanations: [], errorType: 'فهم المفهوم' },
-            { id: 'q6', type: 'mcq', text: 'عند فتح الدائرة الكهربية الموصولة بمصدر كهربائي، فإن قراءة الفولتميتر بين قطبي البطارية ذات المقاومة الداخلية تساوي:', options: ['القوة الدافعة الكهربية (VB)', 'صفر', 'أقل من القوة الدافعة الكهربية', 'أكبر من القوة الدافعة الكهربية'], correctIndex: 0, skillId: 'sk1', correctExplanation: 'في حالة الدائرة المفتوحة (I = 0)، يكون V = VB - Ir = VB.', optionExplanations: ['صحيح: انعدام التيار يمنع الهبوط في الجهد الداخلي Ir.', 'خطأ: الفولتميتر على قطبي البطارية يقيس VB عند انعدام التيار.', 'خطأ: الجهد يقل فقط عند مرور تيار.', 'خطأ: لا يمكن أن يتجاوز V قيمة VB في حالة التفريغ.'], errorType: 'فهم المفهوم' },
-            { id: 'q7', type: 'mcq', text: 'ثلاث مقاومات متماثلة قيمة كل منها 6 أوم، وصلت معاً على التوازي، فإن المقاومة المكافئة للمجموعة تساوي:', options: ['2 أوم', '18 أوم', '6 أوم', '3 أوم'], correctIndex: 0, skillId: 'sk3', correctExplanation: 'في التوازي للمقاومات المتماثلة: Req = R / n = 6 / 3 = 2 أوم.', optionExplanations: ['صحيح: 6 / 3 = 2 أوم.', 'خطأ: تم جمع المقاومات كما في التوالي (6*3=18).', 'خطأ: قيمة المقاومة الواحدة وليست المكافئة.', 'خطأ: خطأ في قسمة العدد.'], errorType: 'التعويض' },
-            { id: 'q8', type: 'essay', text: 'ماذا يحدث لقراءة الأميتر عند زيادة قيمة المقاومة المتغيرة (الريوستات) في دائرة مغلقة؟ وضح التعليل الفيزيائي.', options: [], correctIndex: -1, skillId: 'sk2', correctExplanation: 'تقل قراءة الأميتر، لأنه بزيادة المقاومة الكلية للدائرة تقل شدة التيار الكلي طبقاً لقانون أوم للدائرة المغلقة I = VB / (R + r).', optionExplanations: [], errorType: 'اختيار القانون' },
-            { id: 'q9', type: 'mcq', text: 'وحدة قياس الشدة الكهرومغناطيسية أو التدفق المغناطيسي (البربر Wb) تكافئ أي مما يلي؟', options: ['فولت × ثانية', 'أمبير × أوم', 'كولوم / ثانية', 'جول × أمبير'], correctIndex: 0, skillId: 'sk1', correctExplanation: 'من قانون فاراداي e = ΔΦ/Δt فإن Wb = V × s.', optionExplanations: ['صحيح: الفولت × ثانية يكافئ الويبر.', 'خطأ: هذا يكافئ الفولت.', 'خطأ: هذا يكافئ الأمبير.', 'خطأ: وحدات غير متناسقة.'], errorType: 'فهم المفهوم' },
-            { id: 'q10', type: 'mcq', text: 'في قانون كيرشوف الأول (قانون حفظ الشحنة)، مجموع التيارات الداخلة لنقطة يتساوى مع:', options: ['مجموع التيارات الخارجة منها', 'القوة הدافعة الكهربية', 'صفر دائماً بدون اتجاهات', 'مجموع المقاومات'], correctIndex: 0, skillId: 'sk2', correctExplanation: 'قانون كيرشوف الأول نص على أن مجموع التيارات الداخلة لعقدة يساوي مجموع التيارات الخارجة منها (∑I_in = ∑I_out).', optionExplanations: ['صحيح: يمثل مبدأ حفظ الشحنة الكهربية.', 'خطأ: هذا يتعلق بالقانون الثاني.', 'خطأ: الصفر يتم بعد مراعاة الإشارات.', 'خطأ: لا علاقة للمقاومات مباشرة بالقانون الأول.'], errorType: 'اختيار القانون' },
-            { id: 'q11', type: 'essay', text: 'اذكر شرطين أساسيين لتطبيق قانون أوم للدائرة المغلقة بشكل صحيح.', options: [], correctIndex: -1, skillId: 'sk1', correctExplanation: '1. ثبوت درجة حرارة الموصلات. 2. وجود دائرة مغلقة يمر بها تيار مستمر.', optionExplanations: [], errorType: 'فهم المفهوم' },
-            { id: 'q12', type: 'mcq', text: 'سلكان من نفس المادة، طول الأول ضعف طول الثاني، ونصف قطر الأول ضعف نصف قطر الثاني، فإن نسبة مقاومة الأول إلى الثاني (R1/R2) تساوي:', options: ['1 : 2', '2 : 1', '1 : 4', '4 : 1'], correctIndex: 0, skillId: 'sk3', correctExplanation: 'R = ρL / (π r²)، بالتالي R1/R2 = (L1/L2) × (r2/r1)² = (2/1) × (1/2)² = 2 × 1/4 = 1/2.', optionExplanations: ['صحيح: R1/R2 = 2 × (1/4) = 1/2.', 'خطأ: إهمال تربيع نصف القطر.', 'خطأ: خطأ في تطبيق النسبة العكسية المساحية.', 'خطأ: خطأ في الحساب.'], errorType: 'التعويض' },
-            { id: 'q13', type: 'mcq', text: 'وصل مكثف بسعة C ومكثف آخر بسعة 2C على التوالي بمصدر تيار متردد، فإن الشحنة على المكثف الأول مقارنة بالثاني تكون:', options: ['متساوية', 'ضعف الشحنة', 'نصف الشحنة', 'أربعة أمثال'], correctIndex: 0, skillId: 'sk1', correctExplanation: 'في التوصيل على التوالي تكون الشحنة الكهربية Q متساوية على جميع المكثفات.', optionExplanations: ['صحيح: التوصيل توالي يضمن تساوي الشحنة Q.', 'خطأ: الخلط بين الشحنة وفرق الجهد.', 'خطأ: الخلط بين الشحنة والسعة.', 'خطأ: عدم فهم التوصيل توالي.'], errorType: 'فهم المفهوم' },
-            { id: 'q14', type: 'mcq', text: 'تستخدم قاعدة اليد اليمنى لفلمنج لتحديد اتجاه:', options: ['التيار المستحث في سلك مستقيم', 'القوة المغناطيسية المؤثرة على سلك', 'المجال المغناطيسي لملف دائم', 'عزم الازدواج المغناطيسي'], correctIndex: 0, skillId: 'sk4', correctExplanation: 'تستخدم قاعدة فلمنج لليد اليمنى لتحديد اتجاه التيار المستحث المتولد في سلك يتحرك في مجال مغناطيسي.', optionExplanations: ['صحيح: فلمنج لليد اليمنى للتيار المستحث.', 'خطأ: تحديد القوة يتم باليد اليسرى لفلمنج.', 'خطأ: المجال يحدد بقاعدة أمبير لليد اليمنى.', 'خطأ: عزم الازدواج يحدد بقاعدة البريمة.'], errorType: 'تفسير ظاهرة/رسم بياني' },
-            { id: 'q15', type: 'essay', text: 'احسب المقاومة المكافئة لثلاث مقاومات (2Ω , 4Ω , 4Ω) موصلة بحيث وصلت الأخيرتان على التوازي ومجموعتهما على التوالي مع الأولى.', options: [], correctIndex: -1, skillId: 'sk3', correctExplanation: 'المقاومة التوازي للأخريين = (4 × 4)/(4 + 4) = 2Ω. إجمالي المقاومة المكافئة = 2 + 2 = 4Ω.', optionExplanations: [], errorType: 'التعويض' },
-            { id: 'q16', type: 'mcq', text: 'أي القوانين التالية يعبر عن قانون كيرشوف الثاني (قانون حفظ الطاقة)؟', options: ['∑VB = ∑(I × R)', '∑I_in = ∑I_out', 'P = V × I', 'F = B I L sinθ'], correctIndex: 0, skillId: 'sk2', correctExplanation: 'قانون كيرشوف الثاني نص على أن المجموع الجبري للقوى الدافعة يساوي المجموع الجبري لفروق الجهد ∑VB = ∑IR.', optionExplanations: ['صحيح: المجموع الجبري للجهود في مسار مغلق يساوي صفر.', 'خطأ: هذا هو قانون كيرشوف الأول.', 'خطأ: قانون القدرة الكهربية.', 'خطأ: قانون القوة المغناطيسية.'], errorType: 'اختيار القانون' },
-            { id: 'q17', type: 'mcq', text: 'محول كهربائي مثالي خافض للجهد، نسبة عدد لفات ملفيه 1 : 5، إذا كان جهد الملف الابتدائي 200 فولت، فإن جهد الثانوي يكون:', options: ['40 فولت', '1000 فولت', '50 فولت', '20 فولت'], correctIndex: 0, skillId: 'sk3', correctExplanation: 'بما أنه خافض للجهد، فإن Ns/Np = 1/5. الجهد VS = VP × (Ns/Np) = 200 × (1/5) = 40 فولت.', optionExplanations: ['صحيح: VS = 200 / 5 = 40V.', 'خطأ: ضرب الجهد بدلاً من قسمته (محول رافع).', 'خطأ: خطأ في الحساب.', 'خطأ: قسمة غير صحيحة.'], errorType: 'التعويض' },
-            { id: 'q18', type: 'essay', text: 'وضح سبب عدم استخدام التيار المتردد مباشرة في عمليات الطلاء الكهربي والتحليل الكهربائي.', options: [], correctIndex: -1, skillId: 'sk1', correctExplanation: 'لأن التيار المتردد متغير الاتجاه والشدة دورياً، مما يؤدي إلى عدم ترسب المواد بشكل منتظم أو تذبذب القطبية، بينما تتطلب هذه العمليات تياراً مستمراً ثابت الاتجاه والشدة.', optionExplanations: [], errorType: 'فهم المفهوم' },
-            { id: 'q19', type: 'mcq', text: 'عند تضاعف القوة الدافعة الكهربية لمصدر متصل بموصل، فإن مقاومة الموصل الكهربية:', options: ['تظل ثابته', 'تزداد للضعف', 'تقل للنصف', 'تزداد لأربعة أمثال'], correctIndex: 0, skillId: 'sk1', correctExplanation: 'مقاومة الموصل صفة هندسية وفيزيائية للموصل (L, A, ρ) ولا تتغير بتغير فرق الجهد أو التيار.', optionExplanations: ['صحيح: المقاومة ثابتة للموصل ولا تتأثر بفرق الجهد.', 'خطأ: الاعتقاد بأن R تتناسب طردياً مع V من قانون أوم.', 'خطأ: تغير عكسي غير صحيح.', 'خطأ: تربيع غير صحيح.'], errorType: 'فهم المفهوم' },
-            { id: 'q20', type: 'mcq', text: 'في ظاهرة التأثير الكهروضوئي، تتوقف الطاقة الحركية العظمى للإلكترونات المنبعثة على:', options: ['تردد الضوء الساقط', 'شدة الضوء الساقط', 'زمن تعرض السطح للضوء', 'مساحة السطح المعرض'], correctIndex: 0, skillId: 'sk4', correctExplanation: 'طاقة الحركة KE_max = hν - E_w وتعتمد خطياً على تردد الضوء الساقط طالما يتجاوز التردد الحرج.', optionExplanations: ['صحيح: تتوقف على تردد الضوء ونوع المادة.', 'خطأ: شدة الضوء تؤثر في عدد الإلكترونات المنبعثة وليس طاقتها.', 'خطأ: لا يتأثر الانبعاث الكهروضوئي بالزمن.', 'خطأ: المساحة تؤثر على العدد فقط.'], errorType: 'تفسير ظاهرة/رسم بياني' },
-            { id: 'q21', type: 'mcq', text: 'سلك مستقيم يمر به تيار كهربائي شدته 5 أمبير وضعت في مجال مغناطيسي عمودي كثافته 0.2 تسلا، فإذا كان طول السلك 2 متر، فإن القوة المغناطيسية تساوي:', options: ['2 نيوتن', '1 نيوتن', '5 نيوتن', '0.5 نيوتن'], correctIndex: 0, skillId: 'sk3', correctExplanation: 'F = B I L sin(90°) = 0.2 × 5 × 2 × 1 = 2 نيوتن.', optionExplanations: ['صحيح: F = 0.2 * 5 * 2 = 2 N.', 'خطأ: خطأ في ضرب قيم المعطيات.', 'خطأ: اختيار قيمة التيار.', 'خطأ: خطأ في الحساب.'], errorType: 'التعويض' },
-            { id: 'q22', type: 'essay', text: 'اشرح الفكرة العلمية التي بني عليها عمل الدينامو (مولد التيار الكهربي).', options: [], correctIndex: -1, skillId: 'sk4', correctExplanation: 'بني على الحث الكهرومغناطيسي لملف يدور في مجال مغناطيسي منتظم فيقطع خطوط الفيض ف تتولد ق.د.ك مستحثة وتيار مستحث.', optionExplanations: [], errorType: 'تفسير ظاهرة/رسم بياني' },
-            { id: 'q23', type: 'mcq', text: 'تكون المفاعلة الحثية لملف حث XL متناسبة طردياً مع كل من:', options: ['معامل الحث الذاتي والتردد', 'السعة والتردد', 'المقاومة وفرق الجهد', 'الجهد والتيار فقط'], correctIndex: 0, skillId: 'sk2', correctExplanation: 'قانون المفاعلة الحثية XL = 2 π f L، فتتناسب طردياً مع التردد f ومعامل الحث L.', optionExplanations: ['صحيح: XL = 2π f L.', 'خطأ: هذا يخص المفاعلة السعوية XC.', 'خطأ: المقاومة مستقلة عن XL.', 'خطأ: قانون غير دقيق.'], errorType: 'اختيار القانون' },
-            { id: 'q24', type: 'mcq', text: 'عند زيادة تردد المصدر في دائرة تحتوي على مكثف فقط، فإن شدة التيار الفعال:', options: ['تزداد', 'تقل', 'تظل ثابته', 'تنعدم'], correctIndex: 0, skillId: 'sk4', correctExplanation: 'I = V / XC = V / (1/(2πfC)) = V × 2πfC، بالتالي زيادة f تزيد شدة التيار.', optionExplanations: ['صحيح: I تتناسب طردياً مع التردد f.', 'خطأ: توهم أن زيادة f تزيد XC فتقلل I.', 'خطأ: التيار يتغير بتغير التردد.', 'خطأ: التيار لا ينعدم.'], errorType: 'تفسير ظاهرة/رسم بياني' },
-            { id: 'q25', type: 'essay', text: 'عرف الوصلة الثنائية (p-n junction) ووضح فائدتها الأساسية في الدوائر الإلكترونية.', options: [], correctIndex: -1, skillId: 'sk1', correctExplanation: 'هي بلورة شبه موصلة تتركب من بلورة نوع p ملامسة لبلورة نوع n، وتستخدم لتقويم التيار المتردد (تقويم نصف موجي) والعمل كمفتاح.', optionExplanations: [], errorType: 'فهم المفهوم' },
-            { id: 'q26', type: 'mcq', text: 'قيمة الجهد الفعال (V_eff) لتيار متردد جهده الأقصى 100 فولت تساوي تقريباً:', options: ['70.7 فولت', '141.4 فولت', '50 فولت', '100 فولت'], correctIndex: 0, skillId: 'sk3', correctExplanation: 'V_eff = V_max × 0.707 = 100 × 0.707 = 70.7 فولت.', optionExplanations: ['صحيح: V_eff = 100 * 0.707 = 70.7V.', 'خطأ: ضرب في جذر 2 بدلاً من القسمة.', 'خطأ: قسمة على 2.', 'خطأ: اعتبار الجهد الفعال هو الأقصى.'], errorType: 'التعويض' },
-            { id: 'q27', type: 'mcq', text: 'طيف الانبعاث الخطي للغازات يظهر على شكل:', options: ['خطوط ملونة على خلفية مظلمة', 'خطوط مظلمة على خلفية ملونة', 'شريط ملون مستمر', 'خلفية بيضاء شفافة'], correctIndex: 0, skillId: 'sk4', correctExplanation: 'طيف الانبعاث الخطي ينتج من عودة الإلكترونات المثارة لمستويات أدنى، فيظهر كخطوط طيفية براقة ملونة على خلفية سوداء.', optionExplanations: ['صحيح: خطوط مضيئة ملونة على خلفية سوداء.', 'خطأ: هذا هو طيف الامتصاص الخطي.', 'خطأ: هذا هو الطيف المستمر.', 'خطأ: وصف غير علمي.'], errorType: 'تفسير ظاهرة/رسم بياني' },
-            { id: 'q28', type: 'essay', text: 'اذكر العوامل التي توقف عليها عزم الازدواج المغناطيسي المؤثر على ملف يمر به تيار كهربائي وموضوع في مجال مغناطيسي.', options: [], correctIndex: -1, skillId: 'sk2', correctExplanation: 'τ = B I A N sinθ. العوامل هي: كثافة الفيض B، شدة التيار I، مساحة الملف A، عدد اللفات N، وزاوية ميل الملف sinθ.', optionExplanations: [], errorType: 'اختيار القانون' },
-            { id: 'q29', type: 'mcq', text: 'في ليزر الهيليوم-نيون، الوظيفة الرئيسية لذرات الهيليوم هي:', options: ['نقل الطاقة لنشاط ذرات النيون بالصدمات غير المرنة', 'إنبعاث شعاع الليزر مباشرة', 'تبريد الوعاء الزجاجي', 'امتصاص الضوء الزائد'], correctIndex: 0, skillId: 'sk1', correctExplanation: 'تثار ذرات الهيليوم بالتفريغ الكهربي وتنقل طاقتها لذرات النيون عبر تصادمات غير مرنة لإحداث الإسكان العكسي.', optionExplanations: ['صحيح: إثارة النيون بالصدم غير المرن.', 'خطأ: ذرات النيون هي المادة الفعالة للانبعاث.', 'خطأ: ليس وظيفتها التبريد.', 'خطأ: لا تمتص الضوء.'], errorType: 'فهم المفهوم' },
-            { id: 'q30', type: 'mcq', text: 'بوابة منطقية تعطي مخرجاً يساوي (1) فقط إذا كانت جميع المدخلات تساوي (1)، هي بوابة:', options: ['AND', 'OR', 'NOT', 'NAND'], correctIndex: 0, skillId: 'sk2', correctExplanation: 'بوابة التوافق AND تشترط تحقق جميع الشروط (1 و 1) ليكون المخرج 1.', optionExplanations: ['صحيح: بوابة AND تطلب 1 على جميع المدخلات.', 'خطأ: بوابة OR تعطي 1 عند وجود مدخل واحد فقط بقيمة 1.', 'خطأ: بوابة NOT هي عاكس للمدخل الواحد.', 'خطأ: بوابة NAND هي عكس AND.'], errorType: 'اختيار القانون' }
-        ];
-
-        // Fresh Cleared Data Blueprint
-        const initialDB = {
-            currentUser: null,
-            users: [
-                { id: 'u1', username: 'tch.amr', name: 'أ. عمرو سمير', role: 'teacher', pass: '123456' }
-            ],
-            skills: [
-                { id: 'sk1', name: 'فهم المفاهيم الفيزيائية', desc: 'التمييز بين الكميات كالجهد والمقاومة النوعية والطيف' },
-                { id: 'sk2', name: 'اختيار القانون المناسب', desc: 'تحديد المعطيات والمطلوب بدقة وتطبيق القانون الصحيح' },
-                { id: 'sk3', name: 'التعويض الرياضي والوحدات', desc: 'إجراء الحسابات الدقيقة والتحويلات الفيزيائية' },
-                { id: 'sk4', name: 'تفسير الرسم البياني والظواهر', desc: 'استخراج الأنماط والميل والعلاقات الفيزيائية' }
-            ],
-            questionBank: full30Questions,
-            exams: [
-                {
-                    id: 'ex1',
-                    title: 'اختبار التقييم التكيفي الشامل (30 سؤالاً مقالياً واختيارياً)',
-                    durationMinutes: 45,
-                    totalQuestions: 30,
-                    questions: full30Questions.map(q => q.id)
-                }
-            ],
-            attempts: [],
-            remedialAssigned: [],
-            challenges: [
-                { id: 'ch1', title: 'لغز المقاومة المجهولة', points: 50, category: 'ألعاب الدوائر', description: 'تحدَّ نفسك في توصيل المقاومات الأومية للوصول لشدة التيار المطلوبة!' },
-                { id: 'ch2', title: 'سعة المكثفات والسحر الكهرومغناطيسي', points: 75, category: 'المكثفات', description: 'احسب شحنة المكثف وتفريغه في زمن قياسي قبل انتهاء المؤقت.' },
-                { id: 'ch3', title: 'لغز بوابات المنطق الرقمية', points: 100, category: 'الإلكترونيات', description: 'ركّب البوابات المنطقية للحصول على مخرج مغلق وآمن للدارات.' }
-            ]
-        };
-
-        function getDB() {
-            const data = localStorage.getItem(DB_KEY);
-            if (!data) {
-                localStorage.setItem(DB_KEY, JSON.stringify(initialDB));
-                return initialDB;
-            }
-            return JSON.parse(data);
-        }
-
-        function saveDB(db) {
-            localStorage.setItem(DB_KEY, JSON.stringify(db));
-        }
-
-        let db = getDB();
-        let currentRole = 'student';
-        let activeExamState = null;
-
-        window.onload = function() {
-            updateHeaderStatus();
-            renderMainContent();
-        };
-
-        function updateHeaderStatus() {
-            const container = document.getElementById('header-user-status');
-            if (db.currentUser) {
-                const isTeacher = db.currentUser.role === 'teacher';
-                container.innerHTML = `
-                    <div class="flex items-center gap-2 sm:gap-3">
-                        <div class="text-left hidden sm:block">
-                            <p class="text-xs font-bold text-white">${db.currentUser.name}</p>
-                            <p class="text-[10px] text-orange">${isTeacher ? 'معلم / مدير المادة' : 'طالب نادي الفيزياء'}</p>
-                        </div>
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-orange text-white flex items-center justify-center font-bold text-xs sm:text-sm shadow">
-                            ${db.currentUser.name.charAt(0)}
-                        </div>
-                        <button onclick="handleLogout()" title="تسجيل الخروج" class="px-2.5 py-1.5 rounded-lg bg-red-600/80 hover:bg-red-600 text-white text-xs transition-colors">
-                            <i class="fa-solid fa-power-off"></i>
-                        </button>
-                    </div>
-                `;
-            } else {
-                container.innerHTML = `
-                    <button onclick="openLoginModal()" class="px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-lg bg-orange hover:bg-orange-dark text-white font-semibold text-xs sm:text-sm transition-all shadow-md flex items-center gap-2">
-                        <i class="fa-solid fa-right-to-bracket"></i>
-                        <span>تسجيل الدخول</span>
-                    </button>
-                `;
-            }
-        }
-
-        function renderMainContent(tab = 'main') {
-            const app = document.getElementById('app-container');
-            if (!db.currentUser) {
-                app.innerHTML = renderLandingPage();
-                return;
-            }
-
-            if (db.currentUser.role === 'teacher') {
-                app.innerHTML = renderTeacherDashboard(tab);
-            } else {
-                app.innerHTML = renderStudentDashboard(tab);
-            }
-        }
-
-        function renderLandingPage() {
-            return `
-                <div class="space-y-6 sm:space-y-10 py-2 sm:py-4">
-                    <div class="bg-gradient-to-br from-petroleum to-petroleum-dark text-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 border-b-4 border-orange">
-                        <div class="space-y-3 sm:space-y-5 max-w-2xl text-center md:text-right">
-                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange/20 border border-orange/40 text-orange text-[11px] sm:text-xs font-bold">
-                                <i class="fa-solid fa-microchip"></i>
-                                <span>نظام التقييم التكيفي والأسئلة المقالية والألغاز</span>
-                            </div>
-                            <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
-                                منصة التقييم الفيزيائي الذكي: <span class="text-orange">تغذية راجعة تفسيرية وعلاجية!</span>
-                            </h1>
-                            <p class="text-gray-200 text-xs sm:text-sm md:text-base leading-relaxed">
-                                مرحباً بك في منصة <strong class="text-white">نادي الفيزياء | PHYSICS CLUB</strong> بإشراف أ. عمرو سمير. بنك أسئلة متكامل يحتوي على أسئلة اختيارية ومقالية وألغاز تفاعلية.
-                            </p>
-                            <div class="flex flex-wrap justify-center md:justify-start gap-3 pt-2">
-                                <button onclick="openLoginModal('student')" class="px-6 py-2.5 sm:px-8 sm:py-3.5 rounded-xl bg-orange hover:bg-orange-dark text-white font-bold text-xs sm:text-sm transition-all shadow-lg flex items-center gap-2">
-                                    <i class="fa-solid fa-user-graduate text-sm sm:text-base"></i>
-                                    <span>دخول الطلاب</span>
-                                </button>
-                                <button onclick="openLoginModal('teacher')" class="px-6 py-2.5 sm:px-8 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
-                                    <i class="fa-solid fa-chalkboard-user text-sm sm:text-base text-orange"></i>
-                                    <span>بوابة المدرس (إضافة طلاب وبنوك أسئلة)</span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="relative flex justify-center w-full md:w-auto">
-                            <div class="w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-orange/10 border-2 border-orange/30 flex items-center justify-center relative physics-glow">
-                                <i class="fa-solid fa-atom text-7xl sm:text-9xl text-orange animate-pulse"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function openLoginModal(role = 'student') {
-            switchLoginRole(role);
-            const modal = document.getElementById('modal-backdrop');
-            const modalContent = document.getElementById('modal-content');
-            modal.classList.remove('hidden');
-            setTimeout(() => {
-                modalContent.classList.remove('scale-95', 'opacity-0');
-                modalContent.classList.add('scale-100', 'opacity-100');
-            }, 10);
-        }
-
-        function closeModal() {
-            const modal = document.getElementById('modal-backdrop');
-            const modalContent = document.getElementById('modal-content');
-            modalContent.classList.remove('scale-100', 'opacity-100');
-            modalContent.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                modal.classList.add('hidden');
-            }, 200);
-        }
-
-        function switchLoginRole(role) {
-            currentRole = role;
-            document.getElementById('login-role').value = role;
-            const btnStudent = document.getElementById('role-btn-student');
-            const btnTeacher = document.getElementById('role-btn-teacher');
-            const label = document.getElementById('username-label');
-
-            if (role === 'student') {
-                btnStudent.className = "flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-white bg-petroleum shadow";
-                btnTeacher.className = "flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-600 hover:text-petroleum";
-                label.innerText = 'اسم المستخدم أو كود الطالب';
-                document.getElementById('login-username').placeholder = 'أدخل اسم المستخدم المعطى لك من المدرس';
-            } else {
-                btnTeacher.className = "flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-white bg-petroleum shadow";
-                btnStudent.className = "flex-1 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-600 hover:text-petroleum";
-                label.innerText = 'كود المدرس';
-                document.getElementById('login-username').placeholder = 'tch.amr';
-            }
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const role = document.getElementById('login-role').value;
-            const uInput = document.getElementById('login-username').value.trim();
-            const pInput = document.getElementById('login-password').value.trim();
-            const errDiv = document.getElementById('login-error');
-
-            const found = db.users.find(u => u.username === uInput && u.pass === pInput && u.role === role);
-
-            if (found) {
-                errDiv.classList.add('hidden');
-                db.currentUser = found;
-                saveDB(db);
-                closeModal();
-                updateHeaderStatus();
-                renderMainContent();
-            } else {
-                errDiv.classList.remove('hidden');
-                document.getElementById('login-error-text').innerText = 'بيانات الحساب غير مسجلة أو كلمة المرور خاطئة.';
-            }
-        }
-
-        function handleLogout() {
-            db.currentUser = null;
-            saveDB(db);
-            updateHeaderStatus();
-            renderMainContent();
-        }
-
-        /**
-         * STUDENT DASHBOARD
-         */
-        function renderStudentDashboard(tab = 'main') {
-            const student = db.currentUser;
-            const attempts = db.attempts.filter(a => a.studentId === student.id);
-            const pendingRemedials = db.remedialAssigned.filter(r => r.studentId === student.id && r.status === 'pending');
-
-            return `
-                <div class="space-y-4 sm:space-y-6">
-                    <div class="bg-gradient-to-r from-petroleum to-petroleum-light text-white p-4 sm:p-6 rounded-2xl shadow-md flex flex-col md:flex-row justify-between items-center gap-4 border-r-4 sm:border-r-8 border-orange">
-                        <div class="space-y-1.5 text-right w-full">
-                            <h2 class="text-lg sm:text-2xl font-bold">مرحباً بك: ${student.name} 👋</h2>
-                            <p class="text-xs sm:text-sm text-gray-200">«الفيزياء هي التفكير المنطقي» - جاهز لبنك الأسئلة التكيفية والألغاز والتفسيرات التفسيرية والعلاجية.</p>
-                            <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] sm:text-xs">
-                                <span class="bg-white/20 px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-users ml-1 text-orange"></i> ${student.group || 'مجموعة جديدة'}</span>
-                                <span class="bg-orange px-2.5 py-0.5 rounded-full text-white font-bold"><i class="fa-solid fa-star ml-1"></i> 100 نقطة تميز</span>
-                            </div>
-                        </div>
-                        <div class="flex-shrink-0 w-full md:w-auto">
-                            <button onclick="renderMainContent('exams')" class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-orange hover:bg-orange-dark text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-pen-ruler"></i>
-                                <span>بدء التقييم التكيفي (30 سؤالاً)</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="flex border-b border-gray-200 overflow-x-auto gap-1 text-xs sm:text-sm font-bold pb-1 no-scrollbar">
-                        <button onclick="renderMainContent('main')" class="py-2 px-3 sm:px-4 border-b-2 whitespace-nowrap transition-all ${tab === 'main' ? 'border-orange text-orange' : 'border-transparent text-gray-500 hover:text-petroleum'}">
-                            <i class="fa-solid fa-house ml-1.5"></i>الرئيسية
-                        </button>
-                        <button onclick="renderMainContent('exams')" class="py-2 px-3 sm:px-4 border-b-2 whitespace-nowrap transition-all ${tab === 'exams' ? 'border-orange text-orange' : 'border-transparent text-gray-500 hover:text-petroleum'}">
-                            <i class="fa-solid fa-file-pen ml-1.5"></i>الامتحانات (30 سؤالاً)
-                        </button>
-                        <button onclick="renderMainContent('skills')" class="py-2 px-3 sm:px-4 border-b-2 whitespace-nowrap transition-all ${tab === 'skills' ? 'border-orange text-orange' : 'border-transparent text-gray-500 hover:text-petroleum'}">
-                            <i class="fa-solid fa-chart-pie ml-1.5"></i>متابعة المستوى
-                        </button>
-                        <button onclick="renderMainContent('remedial')" class="py-2 px-3 sm:px-4 border-b-2 whitespace-nowrap transition-all relative ${tab === 'remedial' ? 'border-orange text-orange' : 'border-transparent text-gray-500 hover:text-petroleum'}">
-                            <i class="fa-solid fa-notes-medical ml-1.5"></i>المسارات العلاجية
-                            ${pendingRemedials.length > 0 ? `<span class="absolute top-1 left-1 w-2 h-2 rounded-full bg-orange animate-ping"></span>` : ''}
-                        </button>
-                        <button onclick="renderMainContent('challenges')" class="py-2 px-3 sm:px-4 border-b-2 whitespace-nowrap transition-all ${tab === 'challenges' ? 'border-orange text-orange' : 'border-transparent text-gray-500 hover:text-petroleum'}">
-                            <i class="fa-solid fa-gamepad ml-1.5"></i>الألغاز والتحديات
-                        </button>
-                    </div>
-
-                    <div id="student-tab-body">
-                        ${getStudentTabContent(tab, student, attempts, pendingRemedials)}
-                    </div>
-                </div>
-            `;
-        }
-
-        function getStudentTabContent(tab, student, attempts, pendingRemedials) {
-            if (tab === 'main' || tab === 'exams') {
-                return `
-                    <div class="space-y-4">
-                        ${pendingRemedials.length > 0 ? `
-                            <div class="bg-orange-subtle border border-orange/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-orange text-white flex items-center justify-center text-lg shrink-0">
-                                        <i class="fa-solid fa-kit-medical"></i>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-bold text-petroleum text-xs sm:text-sm">تنبيه مسار علاجي مخصص!</h4>
-                                        <p class="text-[11px] sm:text-xs text-gray-600">اكتشف النظام احتياجك لمراجعة علاجية في: <strong>${db.skills.find(s=>s.id===pendingRemedials[0].skillId)?.name || 'المهارة'}</strong></p>
-                                    </div>
-                                </div>
-                                <button onclick="startRemedialSession('${pendingRemedials[0].skillId}')" class="w-full sm:w-auto px-4 py-2 bg-orange hover:bg-orange-dark text-white rounded-lg text-xs font-bold transition-all shadow shrink-0">
-                                    بدء التغذية العلاجية
-                                </button>
-                            </div>
-                        ` : ''}
-
-                        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-petroleum/10 space-y-4">
-                            <h3 class="font-bold text-base sm:text-lg text-petroleum border-b pb-3 flex items-center justify-between">
-                                <span><i class="fa-solid fa-clipboard-list text-orange ml-2"></i>الامتحانات والتقييمات الذكية المتاحة</span>
-                                <span class="text-[11px] text-gray-500 font-normal">بنك 30 سؤالاً</span>
-                            </h3>
-                            <div class="space-y-3">
-                                ${db.exams.map(ex => `
-                                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 rounded-xl bg-petroleum-subtle border border-petroleum/10 gap-3">
-                                        <div>
-                                            <h4 class="font-bold text-xs sm:text-sm text-petroleum">${ex.title}</h4>
-                                            <p class="text-[11px] sm:text-xs text-gray-500 mt-1"><i class="fa-regular fa-clock ml-1"></i>الزمن: ${ex.durationMinutes} دقيقة | الأسئلة: ${ex.totalQuestions} أسئلة (مقالية واختيارية)</p>
-                                        </div>
-                                        <button onclick="startAdaptiveExam('${ex.id}')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-petroleum hover:bg-petroleum-dark text-white font-bold text-xs transition-all shadow">
-                                            بدء الامتحان التكيفي
-                                        </button>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (tab === 'skills') {
-                return `
-                    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-petroleum/10 space-y-4">
-                        <h3 class="font-bold text-base sm:text-xl text-petroleum border-b pb-3">تشخيص إتقان المهارات التراكمي</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            ${db.skills.map(sk => `
-                                <div class="p-4 rounded-xl border border-petroleum/10 space-y-2.5 bg-white">
-                                    <div class="flex justify-between items-center">
-                                        <h4 class="font-bold text-petroleum text-xs sm:text-sm">${sk.name}</h4>
-                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-petroleum-subtle text-petroleum">جاهز للتقييم</span>
-                                    </div>
-                                    <p class="text-[11px] sm:text-xs text-gray-500">${sk.desc}</p>
-                                    <div class="w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
-                                        <div class="h-full bg-orange" style="width: 50%"></div>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (tab === 'remedial') {
-                return `
-                    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-petroleum/10 space-y-4">
-                        <h3 class="font-bold text-base sm:text-xl text-petroleum border-b pb-3">جلسات التغذية العلاجية المخصصة</h3>
-                        ${pendingRemedials.length === 0 ? `
-                            <div class="text-center py-10 text-gray-500 space-y-2">
-                                <i class="fa-solid fa-circle-check text-3xl sm:text-4xl text-green-500"></i>
-                                <p class="font-bold text-xs sm:text-sm">لا يوجد لديك أي مسارات علاجية معلقة حالياً.</p>
-                            </div>
-                        ` : `
-                            <div class="space-y-3">
-                                ${pendingRemedials.map(r => {
-                                    const sk = db.skills.find(s=>s.id === r.skillId);
-                                    return `
-                                        <div class="p-4 border border-orange/30 rounded-2xl bg-orange-subtle flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                                            <div>
-                                                <h4 class="font-bold text-petroleum text-xs sm:text-sm">مسار علاج: ${sk?.name}</h4>
-                                                <p class="text-[11px] sm:text-xs text-gray-600 mt-1">السبب المشخص: خطأ في (${r.errorType})</p>
-                                            </div>
-                                            <button onclick="startRemedialSession('${r.skillId}')" class="w-full sm:w-auto px-4 py-2 bg-orange text-white font-bold rounded-xl text-xs shadow hover:bg-orange-dark">
-                                                بدء التغذية العلاجية
-                                            </button>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        `}
-                    </div>
-                `;
-            }
-
-            if (tab === 'challenges') {
-                return `
-                    <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-petroleum/10 space-y-4">
-                        <h3 class="font-bold text-base sm:text-xl text-petroleum border-b pb-3"><i class="fa-solid fa-gamepad text-orange ml-2"></i>ألغاز وتحديات الفيزياء التفاعلية</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            ${db.challenges.map(ch => `
-                                <div class="p-4 sm:p-5 rounded-2xl border border-petroleum/10 bg-petroleum-subtle/30 space-y-3 flex flex-col justify-between">
-                                    <div>
-                                        <div class="flex justify-between items-center mb-2">
-                                            <span class="text-[11px] font-bold text-orange">${ch.category}</span>
-                                            <span class="text-[10px] bg-orange text-white px-2 py-0.5 rounded-full font-bold">+${ch.points} نقطة</span>
-                                        </div>
-                                        <h4 class="font-bold text-sm sm:text-base text-petroleum">${ch.title}</h4>
-                                        <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">${ch.description}</p>
-                                    </div>
-                                    <button onclick="openChallengeModal('${ch.id}')" class="w-full py-2 rounded-xl bg-petroleum hover:bg-petroleum-dark text-white font-bold text-xs transition-all shadow">
-                                        بدء التحدي واللغز
-                                    </button>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        /**
-         * ADAPTIVE EXAM ENGINE FOR MCQ + ESSAY
-         */
-        function startAdaptiveExam(examId) {
-            const exam = db.exams.find(e => e.id === examId);
-            if (!exam) return;
-
-            const examQuestions = db.questionBank.filter(q => exam.questions.includes(q.id));
-            
-            activeExamState = {
-                examId: exam.id,
-                questions: examQuestions,
-                currentIndex: 0,
-                responses: []
-            };
-
-            renderExamQuestion();
-        }
-
-        function renderExamQuestion() {
-            const app = document.getElementById('app-container');
-            const state = activeExamState;
-            const q = state.questions[state.currentIndex];
-
-            app.innerHTML = `
-                <div class="max-w-2xl mx-auto space-y-4 sm:space-y-6">
-                    <div class="bg-white p-3.5 sm:p-4 rounded-xl shadow-sm border border-petroleum/10 flex items-center justify-between text-xs font-bold text-petroleum gap-2">
-                        <span>سؤال ${state.currentIndex + 1} من ${state.questions.length} (${q.type === 'essay' ? 'سؤال مقالي' : 'اختيار من متعدد'})</span>
-                        <div class="flex-grow h-2 rounded-full bg-gray-100 overflow-hidden mx-2">
-                            <div class="h-full bg-orange transition-all" style="width: ${((state.currentIndex + 1) / state.questions.length) * 100}%"></div>
-                        </div>
-                        <span class="text-orange text-[10px] sm:text-xs shrink-0"><i class="fa-solid fa-atom ml-1"></i>تقييم تكيفي</span>
-                    </div>
-
-                    <div class="bg-white p-5 sm:p-8 rounded-2xl shadow-md border border-petroleum/10 space-y-5">
-                        <div class="space-y-1">
-                            <span class="text-[11px] font-bold text-orange px-2.5 py-0.5 rounded bg-orange-subtle">${q.type === 'essay' ? 'سؤال مقالي يطلب الشرح والتعلِيل' : 'اختيار من متعدد'}</span>
-                            <h3 class="text-sm sm:text-base font-bold text-petroleum leading-relaxed mt-2">${q.text}</h3>
-                        </div>
-
-                        ${q.type === 'mcq' ? `
-                            <div class="space-y-2.5" id="options-container">
-                                ${q.options.map((opt, idx) => `
-                                    <label onclick="selectExamOption(${idx})" class="option-label flex items-center p-3 sm:p-3.5 rounded-xl border-2 border-gray-200 hover:border-petroleum cursor-pointer transition-all gap-3">
-                                        <input type="radio" name="question-opt" value="${idx}" class="w-4 h-4 text-orange focus:ring-orange">
-                                        <span class="text-xs sm:text-sm font-semibold text-gray-800">${opt}</span>
-                                    </label>
-                                `).join('')}
-                            </div>
-                        ` : `
-                            <div class="space-y-2">
-                                <label class="block text-xs font-bold text-petroleum">اكتب إجابتك وشرحك الفيزيائي التفصيلي هنا:</label>
-                                <textarea id="essay-answer-input" oninput="enableNextBtnForEssay()" rows="4" class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-petroleum outline-none text-xs sm:text-sm" placeholder="اكتب تفسيرك الفيزيائي وقوانينك المستخدمة..."></textarea>
-                            </div>
-                        `}
-
-                        <div class="pt-3 flex justify-end border-t border-gray-100">
-                            <button id="next-q-btn" onclick="submitExamAnswer()" disabled class="w-full sm:w-auto px-6 py-2.5 bg-gray-300 text-gray-500 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
-                                <span>${state.currentIndex + 1 === state.questions.length ? 'إنهاء التقييم والتفسير' : 'السؤال التالي'}</span>
-                                <i class="fa-solid fa-arrow-left"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function selectExamOption(idx) {
-            const labels = document.querySelectorAll('.option-label');
-            labels.forEach((lbl, i) => {
-                if (i === idx) {
-                    lbl.classList.add('border-orange', 'bg-orange-subtle');
-                } else {
-                    lbl.classList.remove('border-orange', 'bg-orange-subtle');
-                }
-            });
-
-            const nextBtn = document.getElementById('next-q-btn');
-            nextBtn.disabled = false;
-            nextBtn.className = "w-full sm:w-auto px-6 py-2.5 bg-orange hover:bg-orange-dark text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer";
-        }
-
-        function enableNextBtnForEssay() {
-            const txt = document.getElementById('essay-answer-input').value.trim();
-            const nextBtn = document.getElementById('next-q-btn');
-            if (txt.length > 2) {
-                nextBtn.disabled = false;
-                nextBtn.className = "w-full sm:w-auto px-6 py-2.5 bg-orange hover:bg-orange-dark text-white rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer";
-            }
-        }
-
-        function submitExamAnswer() {
-            const state = activeExamState;
-            const currentQ = state.questions[state.currentIndex];
-
-            if (currentQ.type === 'mcq') {
-                const selected = document.querySelector('input[name="question-opt"]:checked');
-                if (!selected) return;
-                const chosenIdx = parseInt(selected.value);
-
-                state.responses.push({
-                    qId: currentQ.id,
-                    type: 'mcq',
-                    chosen: chosenIdx,
-                    correct: chosenIdx === currentQ.correctIndex,
-                    skillId: currentQ.skillId,
-                    errorType: currentQ.errorType
-                });
-            } else {
-                const essayTxt = document.getElementById('essay-answer-input').value.trim();
-                state.responses.push({
-                    qId: currentQ.id,
-                    type: 'essay',
-                    studentAnswer: essayTxt,
-                    correct: true, // Auto-accepted for teacher self-review
-                    skillId: currentQ.skillId,
-                    errorType: currentQ.errorType
-                });
-            }
-
-            if (state.currentIndex + 1 < state.questions.length) {
-                state.currentIndex++;
-                renderExamQuestion();
-            } else {
-                finishExamAndDiagnose();
-            }
-        }
-
-        function finishExamAndDiagnose() {
-            const state = activeExamState;
-            let totalCorrect = 0;
-
-            state.responses.forEach(r => {
-                if (r.correct) totalCorrect++;
-                else {
-                    const newRemId = 'rem_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
-                    db.remedialAssigned.push({
-                        id: newRemId,
-                        studentId: db.currentUser.id,
-                        skillId: r.skillId,
-                        status: 'pending',
-                        errorType: r.errorType,
-                        assignedDate: new Date().toISOString().split('T')[0]
-                    });
-                }
-            });
-
-            const finalScore = Math.round((totalCorrect / state.questions.length) * 100);
-
-            db.attempts.push({
-                studentId: db.currentUser.id,
-                examId: state.examId,
-                date: new Date().toISOString().split('T')[0],
-                score: finalScore,
-                responses: state.responses
-            });
-            saveDB(db);
-
-            renderExamFeedbackView(finalScore, state.responses);
-        }
-
-        function renderExamFeedbackView(score, responses) {
-            const app = document.getElementById('app-container');
-
-            app.innerHTML = `
-                <div class="max-w-3xl mx-auto space-y-4 sm:space-y-6">
-                    <div class="bg-white p-5 sm:p-8 rounded-2xl shadow-md border border-petroleum/10 space-y-5 text-center">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-orange/10 text-orange flex items-center justify-center text-2xl sm:text-3xl font-bold mx-auto">
-                            ${score}%
-                        </div>
-                        <div>
-                            <h2 class="text-xl sm:text-2xl font-bold text-petroleum">تم إنهاء الامتحان الذكي بنجاح!</h2>
-                            <p class="text-xs text-gray-500 mt-1">التغذية التفسيرية والعلاجية لكل سؤال من بنك الـ 30 سؤالاً:</p>
-                        </div>
-
-                        <div class="space-y-3 text-right">
-                            ${responses.map((resp, i) => {
-                                const q = db.questionBank.find(item => item.id === resp.qId);
-                                return `
-                                    <div class="p-4 rounded-xl border ${resp.correct ? 'border-green-200 bg-green-50/40' : 'border-red-200 bg-red-50/40'} space-y-2">
-                                        <div class="flex items-start gap-2">
-                                            <i class="fa-solid ${resp.correct ? 'fa-circle-check text-green-600' : 'fa-circle-xmark text-red-600'} text-base mt-0.5"></i>
-                                            <h4 class="font-bold text-xs sm:text-sm text-petroleum">${i+1}. [${q.type === 'essay' ? 'سؤال مقالي' : 'اختياري'}] ${q.text}</h4>
-                                        </div>
-                                        
-                                        <div class="text-xs space-y-1.5 pr-5">
-                                            ${q.type === 'mcq' ? `
-                                                <p class="font-semibold ${resp.correct ? 'text-green-700' : 'text-red-700'}">
-                                                    إجابتك: ${q.options[resp.chosen]} ${resp.correct ? '(صحيحة)' : '(خاطئة)'}
-                                                </p>
-                                            ` : `
-                                                <p class="font-semibold text-petroleum bg-gray-100 p-2 rounded">
-                                                    إجابتك المقالية: "${resp.studentAnswer}"
-                                                </p>
-                                            `}
-                                            
-                                            <div class="bg-white p-2.5 rounded-lg border text-gray-700 text-[11px] sm:text-xs">
-                                                <strong class="text-petroleum block mb-0.5"><i class="fa-solid fa-lightbulb text-orange ml-1"></i>التغذية التفسيرية والتعليل الفيزيائي النموذجي:</strong>
-                                                <p>${q.correctExplanation}</p>
-                                            </div>
-
-                                            ${!resp.correct && q.type === 'mcq' ? `
-                                                <div class="bg-orange-subtle p-2.5 rounded-lg border border-orange/30 text-petroleum text-[11px] sm:text-xs">
-                                                    <strong class="text-orange block mb-0.5"><i class="fa-solid fa-stethoscope ml-1"></i>التشخيص العلاجي:</strong>
-                                                    <p>سبب الخطأ: <strong>${q.errorType}</strong> - ${q.optionExplanations[resp.chosen]}</p>
-                                                </div>
-                                            ` : ''}
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-
-                        <button onclick="renderMainContent('main')" class="w-full sm:w-auto px-6 py-2.5 bg-petroleum hover:bg-petroleum-dark text-white font-bold text-xs sm:text-sm rounded-xl shadow">
-                            العودة للوحة الرئيسية
-                        </button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function startRemedialSession(skillId) {
-            const skill = db.skills.find(s => s.id === skillId);
-            const modal = document.getElementById('interactive-modal');
-            const content = document.getElementById('interactive-modal-content');
-
-            content.innerHTML = `
-                <div class="space-y-4">
-                    <div class="flex justify-between items-center border-b pb-3">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-notes-medical text-orange text-xl"></i>
-                            <h3 class="font-bold text-base sm:text-lg text-petroleum">جلسة تغذية علاجية مخصصة</h3>
-                        </div>
-                        <button onclick="closeInteractiveModal()" class="text-gray-400 hover:text-orange text-xl"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-
-                    <div class="space-y-3 text-xs sm:text-sm">
-                        <div class="p-3 bg-petroleum-subtle rounded-xl border border-petroleum/10">
-                            <h4 class="font-bold text-petroleum">المهارة المستهدفة للعلاج: ${skill?.name}</h4>
-                            <p class="text-xs text-gray-600 mt-0.5">${skill?.desc}</p>
-                        </div>
-
-                        <div class="space-y-1">
-                            <h5 class="font-bold text-petroleum">1. الشرح التفسيري والعلاجي:</h5>
-                            <p class="bg-gray-50 p-3 rounded-lg border text-gray-700 leading-relaxed text-xs">
-                                عند حل المسائل الكهربية أو المقالية، تأكد من التفريق بين الخصائص المميزة للمادة (كالمقاومة النوعية) وبين الخصائص المعتمدة على الأبعاد الهندسية (كالمقاومة الكهربية).
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="pt-3 flex justify-end gap-2 border-t">
-                        <button onclick="completeRemedial('${skillId}')" class="w-full sm:w-auto px-5 py-2 bg-orange text-white rounded-xl font-bold text-xs shadow hover:bg-orange-dark">
-                            إتمام التغذية العلاجية بنجاح
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            modal.classList.remove('hidden');
-        }
-
-        function openChallengeModal(challengeId) {
-            const ch = db.challenges.find(c => c.id === challengeId);
-            const modal = document.getElementById('interactive-modal');
-            const content = document.getElementById('interactive-modal-content');
-
-            content.innerHTML = `
-                <div class="space-y-4">
-                    <div class="flex justify-between items-center border-b pb-3">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-puzzle-piece text-orange text-xl"></i>
-                            <h3 class="font-bold text-base sm:text-lg text-petroleum">${ch.title}</h3>
-                        </div>
-                        <button onclick="closeInteractiveModal()" class="text-gray-400 hover:text-orange text-xl"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-
-                    <div class="p-4 bg-petroleum-subtle rounded-xl border text-center space-y-2">
-                        <i class="fa-solid fa-lightbulb text-4xl text-orange animate-bounce"></i>
-                        <h4 class="font-bold text-sm text-petroleum">لغز تفاعلي جديد!</h4>
-                        <p class="text-xs text-gray-600">${ch.description}</p>
-                    </div>
-
-                    <div class="pt-3 flex justify-end gap-2 border-t">
-                        <button onclick="closeInteractiveModal(); alert('أحسنت! حللت اللغز بنجاح وحصلت على ' + ${ch.points} + ' نقطة.')" class="w-full sm:w-auto px-5 py-2 bg-orange text-white rounded-xl font-bold text-xs shadow hover:bg-orange-dark">
-                            تأكيد الإجابة وحل اللغز
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            modal.classList.remove('hidden');
-        }
-
-        function closeInteractiveModal() {
-            document.getElementById('interactive-modal').classList.add('hidden');
-        }
-
-        function completeRemedial(skillId) {
-            db.remedialAssigned = db.remedialAssigned.filter(r => !(r.studentId === db.currentUser.id && r.skillId === skillId));
-            saveDB(db);
-            closeInteractiveModal();
-            renderMainContent('main');
-        }
-
-        /**
-         * TEACHER DASHBOARD - ADD STUDENTS & BANK MANAGEMENT
-         */
-        function renderTeacherDashboard(tab = 'dashboard') {
-            const teacher = db.currentUser;
-            const students = db.users.filter(u => u.role === 'student');
-
-            return `
-                <div class="space-y-4 sm:space-y-6">
-                    <div class="bg-petroleum text-white p-4 sm:p-6 rounded-2xl shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                        <div>
-                            <h2 class="text-base sm:text-xl font-bold">لوحة تحكم المعلم | ${teacher.name}</h2>
-                            <p class="text-[11px] sm:text-xs text-orange mt-0.5">إدارة الطلاب، إضافة الحسابات، وبنك الـ 30 سؤالاً</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2 w-full sm:w-auto">
-                            <button onclick="openAddStudentModal()" class="flex-1 sm:flex-none px-4 py-2 bg-orange hover:bg-orange-dark text-white rounded-xl font-bold text-xs shadow flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-user-plus"></i>إضافة طالب جديد
-                            </button>
-                            <button onclick="openAddQuestionModal()" class="flex-1 sm:flex-none px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl font-bold text-xs shadow flex items-center justify-center gap-1.5 border border-white/20">
-                                <i class="fa-solid fa-plus"></i>إضافة سؤال للبنك
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="flex border-b border-gray-200 gap-2 text-xs sm:text-sm font-bold">
-                        <button onclick="renderMainContent('dashboard')" class="py-2 px-4 border-b-2 transition-all ${tab === 'dashboard' ? 'border-orange text-orange' : 'border-transparent text-gray-500'}">
-                            <i class="fa-solid fa-users ml-1.5"></i>إدارة الطلاب (${students.length})
-                        </button>
-                        <button onclick="renderMainContent('bank')" class="py-2 px-4 border-b-2 transition-all ${tab === 'bank' ? 'border-orange text-orange' : 'border-transparent text-gray-500'}">
-                            <i class="fa-solid fa-database ml-1.5"></i>بنك الأسئلة الشامل (${db.questionBank.length})
-                        </button>
-                    </div>
-
-                    <div id="teacher-tab-body">
-                        ${getTeacherTabContent(tab, students)}
-                    </div>
-                </div>
-            `;
-        }
-
-        function getTeacherTabContent(tab, students) {
-            if (tab === 'dashboard') {
-                return `
-                    <div class="space-y-4 sm:space-y-6">
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                            <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-petroleum/10 shadow-sm">
-                                <p class="text-[11px] text-gray-500 font-bold">إجمالي الطلاب المسجلين</p>
-                                <h3 class="text-xl sm:text-2xl font-bold text-petroleum mt-1">${students.length}</h3>
-                            </div>
-                            <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-petroleum/10 shadow-sm">
-                                <p class="text-[11px] text-gray-500 font-bold">بنك الأسئلة (مقالي واختياري)</p>
-                                <h3 class="text-xl sm:text-2xl font-bold text-orange mt-1">${db.questionBank.length}</h3>
-                            </div>
-                            <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-petroleum/10 shadow-sm">
-                                <p class="text-[11px] text-gray-500 font-bold">الامتحانات الناتجة</p>
-                                <h3 class="text-xl sm:text-2xl font-bold text-petroleum mt-1">${db.exams.length}</h3>
-                            </div>
-                            <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-petroleum/10 shadow-sm">
-                                <p class="text-[11px] text-gray-500 font-bold">تغذية علاجية نشطة</p>
-                                <h3 class="text-xl sm:text-2xl font-bold text-orange mt-1">${db.remedialAssigned.length}</h3>
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-2xl shadow-sm border border-petroleum/10 p-4 sm:p-6 space-y-4">
-                            <div class="flex justify-between items-center border-b pb-3">
-                                <h3 class="font-bold text-base sm:text-lg text-petroleum">بيانات وحسابات الطلاب المسجلين بواسطة المدرس</h3>
-                                <button onclick="openAddStudentModal()" class="px-3 py-1.5 bg-orange text-white rounded-lg text-xs font-bold shadow hover:bg-orange-dark">
-                                    + إضافة طالب
-                                </button>
-                            </div>
-
-                            ${students.length === 0 ? `
-                                <div class="text-center py-8 text-gray-500 text-xs">
-                                    <i class="fa-solid fa-user-slash text-3xl text-gray-300 mb-2"></i>
-                                    <p>لم تقم بإضافة أي طلاب بعد. اضغط على "إضافة طالب جديد" لإدخال الاسم وكلمة المرور.</p>
-                                </div>
-                            ` : `
-                                <div class="overflow-x-auto">
-                                    <table class="w-full text-right text-xs">
-                                        <thead class="bg-petroleum-subtle text-petroleum font-bold">
-                                            <tr>
-                                                <th class="p-2.5">اسم الطالب</th>
-                                                <th class="p-2.5">اسم المستخدم (الكود)</th>
-                                                <th class="p-2.5">كلمة المرور</th>
-                                                <th class="p-2.5">المجموعة</th>
-                                                <th class="p-2.5">الإجراءات</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody class="divide-y">
-                                            ${students.map(s => `
-                                                <tr>
-                                                    <td class="p-2.5 font-bold text-gray-800">${s.name}</td>
-                                                    <td class="p-2.5 text-petroleum font-mono font-bold">${s.username}</td>
-                                                    <td class="p-2.5 text-gray-600 font-mono">${s.pass}</td>
-                                                    <td class="p-2.5 text-gray-600">${s.group || 'عام'}</td>
-                                                    <td class="p-2.5">
-                                                        <button onclick="generateParentReport('${s.id}')" class="px-3 py-1 bg-petroleum text-white rounded-lg text-[11px] font-bold hover:bg-petroleum-dark">
-                                                            تقرير ولي الأمر
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                            `).join('')}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            `}
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (tab === 'bank') {
-                return `
-                    <div class="bg-white rounded-2xl shadow-sm border border-petroleum/10 p-4 sm:p-6 space-y-4">
-                        <div class="flex justify-between items-center border-b pb-3">
-                            <h3 class="font-bold text-base sm:text-lg text-petroleum">بنك الأسئلة والتغذية التفسيرية (30 سؤالاً)</h3>
-                            <button onclick="openAddQuestionModal()" class="px-3 py-1.5 bg-orange text-white rounded-lg text-xs font-bold shadow hover:bg-orange-dark">
-                                + إضافة سؤال جديد
-                            </button>
-                        </div>
-                        <div class="space-y-3">
-                            ${db.questionBank.map((q, idx) => `
-                                <div class="p-4 border rounded-xl border-gray-200 bg-gray-50 space-y-1.5 text-xs sm:text-sm">
-                                    <div class="flex justify-between items-center text-xs">
-                                        <span class="font-bold text-orange">سؤال ${idx+1} [${q.type === 'essay' ? 'مقالي' : 'اختياري'}] - نوع الخطأ: ${q.errorType}</span>
-                                        <span class="text-gray-500">المهارة: ${db.skills.find(s=>s.id===q.skillId)?.name || ''}</span>
-                                    </div>
-                                    <h4 class="font-bold text-petroleum">${q.text}</h4>
-                                    ${q.type === 'mcq' ? `<p class="text-xs text-green-700 font-semibold">الإجابة النموذجية: ${q.options[q.correctIndex]}</p>` : ''}
-                                    <p class="text-[11px] text-gray-600 bg-white p-2 rounded border"><strong>التغذية التفسيرية:</strong> ${q.correctExplanation}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        // Student Management
-        function openAddStudentModal() {
-            document.getElementById('add-student-modal').classList.remove('hidden');
-        }
-
-        function closeAddStudentModal() {
-            document.getElementById('add-student-modal').classList.add('hidden');
-        }
-
-        function handleSaveNewStudent(e) {
-            e.preventDefault();
-            const name = document.getElementById('new-std-name').value.trim();
-            const username = document.getElementById('new-std-username').value.trim();
-            const pass = document.getElementById('new-std-pass').value.trim();
-            const group = document.getElementById('new-std-group').value.trim();
-
-            const newStd = {
-                id: 'std_' + Date.now(),
-                username: username,
-                name: name,
-                role: 'student',
-                group: group,
-                pass: pass
-            };
-
-            db.users.push(newStd);
-            saveDB(db);
-            closeAddStudentModal();
-            renderMainContent('dashboard');
-        }
-
-        // Question Management
-        function openAddQuestionModal() {
-            document.getElementById('add-question-modal').classList.remove('hidden');
-        }
-
-        function closeAddQuestionModal() {
-            document.getElementById('add-question-modal').classList.add('hidden');
-        }
-
-        function toggleQuestionTypeInputs() {
-            const type = document.getElementById('new-q-type').value;
-            const container = document.getElementById('mcq-options-container');
-            if (type === 'essay') {
-                container.classList.add('hidden');
-            } else {
-                container.classList.remove('hidden');
-            }
-        }
-
-        function handleSaveNewQuestion(e) {
-            e.preventDefault();
-            const qType = document.getElementById('new-q-type').value;
-            const text = document.getElementById('new-q-text').value.trim();
-            const skillId = document.getElementById('new-q-skill').value;
-            const errorType = document.getElementById('new-q-errtype').value;
-            const explanation = document.getElementById('new-q-explanation').value.trim();
-
-            let newQ = {
-                id: 'q_' + Date.now(),
-                type: qType,
-                text: text,
-                skillId: skillId,
-                correctExplanation: explanation,
-                errorType: errorType
-            };
-
-            if (qType === 'mcq') {
-                const opt0 = document.getElementById('new-q-opt0').value.trim();
-                const opt1 = document.getElementById('new-q-opt1').value.trim();
-                const opt2 = document.getElementById('new-q-opt2').value.trim();
-                const opt3 = document.getElementById('new-q-opt3').value.trim();
-                newQ.options = [opt0, opt1, opt2, opt3];
-                newQ.correctIndex = 0;
-                newQ.optionExplanations = ['صحيح.', 'خطأ مفاهيمي.', 'خطأ بالتعويض.', 'خطأ بالقانون.'];
-            } else {
-                newQ.options = [];
-                newQ.correctIndex = -1;
-                newQ.optionExplanations = [];
-            }
-
-            db.questionBank.push(newQ);
-            if (db.exams[0]) {
-                db.exams[0].questions.push(newQ.id);
-                db.exams[0].totalQuestions++;
-            }
-            saveDB(db);
-            closeAddQuestionModal();
-            renderMainContent('bank');
-        }
-
-        // Parent Report Modal
-        function generateParentReport(studentId) {
-            const student = db.users.find(u => u.id === studentId);
-            const modal = document.getElementById('parent-report-modal');
-            const content = document.getElementById('parent-report-content');
-
-            content.innerHTML = `
-                <div id="print-area" class="space-y-4 text-right">
-                    <div class="p-3.5 bg-petroleum-subtle rounded-xl border border-petroleum/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                        <div>
-                            <h3 class="font-bold text-base sm:text-lg text-petroleum">الطالب: ${student.name}</h3>
-                            <p class="text-xs text-gray-600">${student.group || 'الصف الثالث الثانوي'} | بإشراف أ. عمرو سمير</p>
-                        </div>
-                        <span class="px-2.5 py-0.5 bg-green-100 text-green-800 rounded-full font-bold text-xs">تقرير معتمد مع حساب التغذية والتطور</span>
-                    </div>
-
-                    <div class="space-y-2">
-                        <h4 class="font-bold text-xs sm:text-sm text-petroleum">1. تقييم إتقان المهارات الفيزيائية:</h4>
-                        <div class="grid grid-cols-2 gap-2 sm:gap-3">
-                            ${db.skills.map(sk => `
-                                <div class="p-2.5 border rounded-lg bg-gray-50">
-                                    <p class="text-xs font-bold text-gray-700">${sk.name}</p>
-                                    <p class="text-xs sm:text-sm font-extrabold text-orange mt-0.5">جاهز للتحدي</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <div class="space-y-1">
-                        <h4 class="font-bold text-xs sm:text-sm text-petroleum">2. التغذية الراجعة والتقرير المباشر:</h4>
-                        <p class="text-xs text-gray-700 bg-orange-subtle p-3 rounded-lg border border-orange/20 leading-relaxed">
-                            تم تصفير البيانات وتخصيص حساب الطالب [${student.username}] بكلمة المرور المسجلة. الطالب جاهز لخوض بنك الـ 30 سؤالاً المقالية والاختيارية والألغاز التفاعلية.
-                        </p>
-                    </div>
-
-                    <div class="pt-3 flex justify-end">
-                        <button onclick="window.print()" class="px-5 py-2 bg-petroleum text-white font-bold rounded-xl text-xs shadow hover:bg-petroleum-dark">
-                            <i class="fa-solid fa-print ml-1"></i> طباعة التقرير المعتمد
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            modal.classList.remove('hidden');
-        }
-
-        function closeParentReport() {
-            document.getElementById('parent-report-modal').classList.add('hidden');
-        }
-    </script>
+<body>
+<header><h1>💻 الفصل الرابع والسادس | بنك الأسئلة</h1><div class="hb"><button id="bt" onclick="toggleTheme()"></button><button id="bp" onclick="togglePal()"></button><button onclick="goHome()">الرئيسية</button></div></header>
+<div id="toast"></div><canvas id="cf"></canvas>
+<main id="app"></main>
+<script>
+const DATA=[{"n":6,"title":"القرص الصلب Hard Disk","qs":[{"id":"c6q1","t":"تعريف","m":"","q":"بماذا يُعرَّف القرص الصلب Hard Disk في الكتاب؟","o":["جهاز تخزين ثابت يُثبَّت داخل الحاسب، ويُعدّ ذاكرة التخزين الرئيسية","جهاز تخزين خارجي يُوصل عبر منفذ USB فقط","ذاكرة متطايرة تفقد بياناتها بانقطاع التيار","شريحة ذاكرة تُثبَّت في فتحة الذاكرة الرئيسية"],"a":0,"p":109,"e":"القرص الصلب جهاز تخزين ثابت Fixed storage device يُثبَّت داخل الحاسب ويُعدّ ذاكرة التخزين الرئيسية للجهاز."},{"id":"c6q2","t":"فخ","m":"","q":"صح أم خطأ: يُعدّ القرص الصلب ذاكرة رئيسية Main storage device.","o":["صح، فهو الذاكرة الرئيسية للتخزين الدائم","خطأ، الذاكرة الرئيسية هي RAM فقط","صح، لأنه أسرع من RAM","خطأ، فهو ذاكرة ثانوية للطباعة"],"a":0,"p":109,"e":"الكتاب يصفه بأنه الذاكرة الرئيسية Main storage device، أي المكان الرئيسي لحفظ نظام التشغيل والبرامج والملفات."},{"id":"c6q3","t":"مقارنة","m":"","q":"ما الفرق الجوهري بين القرص الصلب والذاكرة العشوائية RAM من حيث الاحتفاظ بالبيانات؟","o":["القرص الصلب يحتفظ بالبيانات بعد إغلاق الجهاز، وRAM تفقدها بانقطاع التيار","كلاهما يحتفظ بالبيانات بعد الإغلاق","RAM تحتفظ والقرص الصلب يفقد","كلاهما يفقد البيانات بعد الإغلاق"],"a":0,"p":109,"e":"القرص الصلب تخزين دائم، أما RAM فتخزين مؤقت يفقد محتواه عند انقطاع التيار."},{"id":"c6q4","t":"فخ","m":"","q":"يقلع الحاسب فيبدأ بنقل ملفات الإقلاع Boot files. أين تُنقل هذه الملفات؟","o":["من القرص الصلب إلى الذاكرة RAM","من RAM إلى القرص الصلب","من ROM إلى القرص الصلب","من ذاكرة المخبأ إلى القرص الصلب"],"a":0,"p":109,"e":"عند بدء التشغيل تُنقل ملفات الإقلاع من القرص الصلب إلى الذاكرة RAM ليعمل بها المعالج."},{"id":"c6q5","t":"تعريف","m":"","q":"بأي رمز يظهر القرص الصلب في نظام Windows؟","o":["C:","D: دائماً","A:","Z:"],"a":0,"p":109,"e":"في Windows يظهر القرص الصلب عادة بالرمز C:، وفي أجهزة Mac يظهر باسم Hard drive."},{"id":"c6q6","t":"مقارنة","m":"","q":"كيف يظهر القرص الصلب في أجهزة Mac مقارنة بـ Windows؟","o":["باسم Hard drive في Mac، وبالرمز C: في Windows","بالرمز C: في Mac، وباسم Hard drive في Windows","باسم RAM في Mac، وبالرمز D: في Windows","لا يظهر في Mac إطلاقاً"],"a":0,"p":109,"e":"التسمية تختلف بين النظامين: Hard drive في Mac، والرمز C: في Windows."},{"id":"c6q7","t":"تعريف","m":"","q":"ما القرص الصلب الخارجي External hard drive؟","o":["قرص صلب يُوصل بالحاسب من الخارج عبر منفذ مثل USB لتخزين البيانات","قرص صلب يُثبَّت داخل الصندوق ولا يُنزع","ذاكرة وميضية داخل اللوحة الرئيسية","قرص يستخدم أشعة الليزر للقراءة"],"a":0,"p":109,"e":"القرص الخارجي وحدة تخزين مستقلة تُوصل بالحاسب من الخارج، وتُستخدم للنقل والنسخ الاحتياطي."},{"id":"c6q8","t":"مطابقة","m":"ثلاثة أنواع لا اثنان ولا أربعة","q":"إلى كم فئة تُقسم الأقراص الصلبة حسب تقنية التخزين Storage technology في الكتاب؟","o":["ثلاث فئات: مغناطيسية، وصلبة الحالة، وهجينة","فئتان فقط: داخلية وخارجية","أربع فئات حسب عدد الأقراص","خمس فئات حسب سرعة الدوران"],"a":0,"p":110,"e":"التقسيم حسب تقنية التخزين: أقراص مغناطيسية Magnetic، وأقراص صلبة الحالة Solid-state، وأقراص هجينة Hybrid."},{"id":"c6q9","t":"تعريف","m":"","q":"ما المكونات الأساسية الثلاثة للقرص المغناطيسي HDD المذكورة في الكتاب؟","o":["الأقراص Platters، ورؤوس القراءة والكتابة، واللوحة المنطقية Logic Board","المعالج، والذاكرة، والمروحة","الشاشة، ولوحة المفاتيح، والماوس","البطارية، والمحول، والكابل"],"a":0,"p":110,"e":"يتكوّن القرص المغناطيسي من أقراص Platters ورؤوس قراءة وكتابة ولوحة منطقية Logic Board داخل غلاف معدني."},{"id":"c6q10","t":"فخ","m":"","q":"كم فتحة تثبيت Mounting holes توجد في غلاف القرص الصلب المغناطيسي؟","o":["أربع فتحات","فتحتان","ست فتحات","ثماني فتحات"],"a":0,"p":110,"e":"الغلاف المعدني Aluminium housing يحتوي على أربع فتحات تثبيت تُربط بها المسامير داخل الصندوق."},{"id":"c6q11","t":"تعريف","m":"","q":"ما الذي يوجد على الوجه العلوي Top face لغلاف القرص الصلب؟","o":["بيانات المصنع ومنافذ التوصيل Connection Ports","أقراص التخزين نفسها","رؤوس القراءة والكتابة مباشرة","مروحة تبريد كبيرة"],"a":0,"p":110,"e":"الوجه العلوي يحمل بيانات المصنع (المواصفات) ومنافذ التوصيل: الكهرباء والجمبر والبيانات."},{"id":"c6q12","t":"مطابقة","m":"","q":"ما منافذ التوصيل الثلاثة الموجودة على القرص الصلب؟","o":["منفذ الكهرباء Power Connector، وكتلة الجمبر Jumper block، ومنفذ البيانات Data Connector","منفذ USB، ومنفذ HDMI، ومنفذ الشبكة","منفذ الصوت، ومنفذ الشاشة، ومنفذ الكهرباء","منفذ الذاكرة، ومنفذ المعالج، ومنفذ التوسعة"],"a":0,"p":110,"e":"منافذ التوصيل الثلاثة هي: الكهرباء، وكتلة الجمبر، والبيانات."},{"id":"c6q13","t":"تعريف","m":"","q":"ما وظيفة كتلة الجمبر Jumper block في القرص الصلب؟","o":["تحديد دور القرص (رئيسي أو تابع) عند وجود قرصين على قناة واحدة","توصيل الكهرباء إلى المحرك","تبريد الأقراص الداخلية","تشفير البيانات المخزنة"],"a":0,"p":110,"e":"كتلة الجمبر تسمح بضبط إعدادات القرص، وأشهرها تحديد القرص الرئيسي Master أو التابع Slave في أقراص IDE."},{"id":"c6q14","t":"فخ","m":"","q":"كم سناً في موصل البيانات IDE الموجود على القرص الصلب؟","o":["40 سناً","15 سناً","7 أسنان","80 سناً"],"a":0,"p":111,"e":"موصل بيانات IDE يتكون من 40 سناً (Pin)، ويُوصل بكابل شريطي عريض."},{"id":"c6q15","t":"ترتيب","m":"","q":"عند النظر إلى طرف القرص الصلب، ما الترتيب الصحيح للمنافذ الثلاثة كما في الكتاب؟","o":["موصل البيانات 40 سناً، ثم كتلة الجمبر، ثم موصل الكهرباء","موصل الكهرباء، ثم موصل البيانات، ثم كتلة الجمبر","كتلة الجمبر، ثم موصل الكهرباء، ثم موصل البيانات","موصل البيانات، ثم موصل الكهرباء، ثم كتلة الجمبر"],"a":0,"p":111,"e":"الترتيب في الشكل: موصل البيانات IDE ذو 40 سناً، ثم كتلة الجمبر Jumper Block، ثم موصل الكهرباء."},{"id":"c6q16","t":"مقارنة","m":"","q":"في تقنية التخزين المغناطيسية، أين تُخزَّن البتات Bits؟","o":["على الأقراص Platters، بملايين البتات على كل سطح","في اللوحة المنطقية Logic Board","في كتلة الجمبر","على الغلاف المعدني الخارجي"],"a":0,"p":112,"e":"في الأقراص المغناطيسية تُخزَّن البتات على أسطح الأقراص Platters، وتحمل كل صفحة ملايين البتات."},{"id":"c6q17","t":"مطابقة","m":"","q":"رأس القراءة والكتابة Read-Write Head يُثبَّت على أي جزء؟","o":["ذراع الرؤوس Head arm المثبَّت في مشغّل الرؤوس Head actuator","العمود الدوران Spindle","غطاء القرص HDD Cover","موصل الكهرباء"],"a":0,"p":112,"e":"الرؤوس مثبَّتة على ذراع الرؤوس Head arm، والذراع متصلة بمشغّل الرؤوس Head actuator."},{"id":"c6q18","t":"تعريف","m":"","q":"ما الذي يحرّك ذراع الرؤوس بسرعة عالية في القرص الصلب؟","o":["مشغّل الرؤوس بنوع Voice-coil، وهو محرك خطي Linear motor","مروحة التبريد","المعالج مباشرة","الحقل المغناطيسي للأقراص"],"a":0,"p":113,"e":"Head actuator من نوع Voice-coil هو محرك خطي Linear motor يحرّك الذراع بسرعة عالية جداً."},{"id":"c6q19","t":"تعريف","m":"","q":"من أي مادة تُصنع الأقراص Platters؟","o":["سبيكة ألومنيوم Aluminum alloy مخلوطة بالزجاج أو السيراميك المصقول","البلاستيك المقوى فقط","النحاس الخالص","الزجاج العادي غير المصقول"],"a":0,"p":113,"e":"تُصنع الأقراص من سبيكة ألومنيوم مخلوطة بالزجاج أو من السيراميك المصقول، ثم تُغطى بوسط مغناطيسي رقيق Thin-film Medium."},{"id":"c6q20","t":"تعريف","m":"","q":"كم عدد الأقراص Platters في القرص الصلب على الأقل؟","o":["قرص واحد على الأقل، وقد يصل إلى عدة أقراص","قرصان على الأقل دائماً","ثلاثة أقراص دائماً","لا يحتوي القرص الصلب أقراصاً"],"a":0,"p":113,"e":"يحتوي القرص الصلب على قرص واحد على الأقل، وتزداد السعة بزيادة عدد الأقراص."},{"id":"c6q21","t":"فخ","m":"","q":"ما سرعة دوران عمود الإدارة Spindle Motor الشائعة المذكورة في الكتاب؟","o":["7200 لفة في الدقيقة","5400 لفة في الدقيقة","15000 لفة في الدقيقة","160 لفة في الدقيقة"],"a":0,"p":113,"e":"السرعة الشائعة المذكورة 7200 RPM. لاحظ أن 15000 RPM تخص أقراص SAS وليس هذا الموضع."},{"id":"c6q22","t":"مقارنة","m":"","q":"كم رأس قراءة وكتابة يوجد لكل قرص Platter؟","o":["رأس لكل سطح، أي رأسان للقرص ذي الوجهين","رأس واحد لكل قرص مهما كان عدد أسطحه","أربعة رؤوس لكل سطح","لا توجد رؤوس في الأقراص المغناطيسية"],"a":0,"p":113,"e":"يوجد رأس لكل سطح من أسطح القرص: سطح علوي وسطح سفلي، أي رأسان لكل قرص."},{"id":"c6q23","t":"حساب","m":"سرعة النقل القصوى للقرص المغناطيسي","q":"إلى أي سرعة تصل سرعة نقل البيانات في القرص الصلب المغناطيسي HDD؟","o":["160 ميجابايت في الثانية","550 ميجابايت في الثانية","5000 ميجابايت في الثانية","133 ميجابايت في الثانية"],"a":0,"p":113,"e":"القرص المغناطيسي تصل سرعته إلى 160 MB/s، بينما SSD عبر SATA يصل 550 MB/s وعبر NVMe يصل 5000 MB/s."},{"id":"c6q24","t":"حساب","m":"الرقم صغير جداً بالسنتيمتر: 0.07","q":"على أي مسافة تطفو رؤوس القراءة والكتابة فوق الوسط المغناطيسي؟","o":["0.07 مم أو أقل","7 مم أو أقل","0.7 سم","1 مم بالضبط"],"a":0,"p":114,"e":"تطفو الرؤوس على مسافة 0.07 مم أو أقل من الوسط المغناطيسي، ويساعد ضغط الهواء بين الأقراص على ذلك."},{"id":"c6q25","t":"تعريف","m":"","q":"ما المنطقة التي تستقر فيها الرؤوس عند توقف القرص عن الدوران؟","o":["منطقة الهبوط Land zone LZ البعيدة عن أسطح البيانات","منطقة البيانات في منتصف القرص","منطقة الجمبر على الغلاف","منطقة موصل الكهرباء"],"a":0,"p":114,"e":"عند التوقف تستقر الرؤوس في منطقة الهبوط LZ بعيداً عن أسطح البيانات حتى لا تتلفها."},{"id":"c6q26","t":"ترتيب","m":"","q":"في أي اتجاه تتحرك رؤوس القراءة والكتابة على سطح القرص؟","o":["حركة قطرية: للداخل نحو عمود الإدارة أو للخارج نحو حافة القرص","حركة دائرية مع الأقراص","حركة رأسية لأعلى وأسفل فقط","لا تتحرك الرؤوس إطلاقاً"],"a":0,"p":114,"e":"تتحرك الرؤوس حركة قطرية Radial: للداخل نحو العمود Spindle أو للخارج نحو الحافة، لتغطي كل مساحة السطح."},{"id":"c6q27","t":"فخ","m":"","q":"بأي وسيلة تتم قراءة البيانات من سطح القرص المغناطيسي وكتابتها عليه؟","o":["مجال كهرومغناطيسي Electromagnetic field","أشعة ليزر","موجات صوتية","تيار كهربائي مباشر في الأقراص"],"a":0,"p":114,"e":"القراءة والكتابة في الأقراص المغناطيسية تتم بمجال كهرومغناطيسي. الليزر يخص الأقراص الضوئية لا المغناطيسية."},{"id":"c6q112","t":"سيناريو","m":"","q":"سقط حاسب محمول يعمل وهو يعمل، فتلف القرص وتوقفت قراءته. ما التفسير الأقرب؟","o":["القرص مغناطيسي HDD، ورؤوسه قريبة جداً من الأسطح وتتحرك، فالاهتزاز يضرها","القرص SSD، ولا يتأثر بالاهتزاز إطلاقاً","الذاكرة RAM تلفت بسبب السقوط","نظام الملفات تحول إلى FAT"],"a":0,"p":114,"e":"رؤوس HDD تطفو على مسافة 0.07 مم أو أقل وتتحرك على الأقراص، فالسقوط أثناء العمل قد يلامس الرؤوس الأسطح ويتلفها. SSD بلا أجزاء متحركة."},{"id":"c6q28","t":"سيناريو","m":"","q":"قرص صلب جديد يخرج من المصنع وقد تم تقسيمه إلى مسارات وقطاعات. ما اسم هذه العملية ومن يقوم بها؟","o":["التهيئة منخفضة المستوى Low-level format، وتُجرى في المصنع","التهيئة عالية المستوى، ويجريها المستخدم","التقسيم Partitioning، ويجريه نظام التشغيل","النسخ الاحتياطي، ويجريه برنامج مساعد"],"a":0,"p":115,"e":"التهيئة منخفضة المستوى Low-level format تُجرى في المصنع، وتُنشئ المسارات Tracks والقطاعات Sectors."},{"id":"c6q29","t":"مطابقة","m":"","q":"ما الذي تنشئه التهيئة منخفضة المستوى على سطح القرص؟","o":["المسارات Tracks والأسطوانات Cylinders والقطاعات Sectors","نظام الملفات FAT أو NTFS","العناقيد Clusters","الملفات والمجلدات"],"a":0,"p":115,"e":"التهيئة منخفضة المستوى ترسم المسارات والأسطوانات والقطاعات، وهي بنية مادية على السطح."},{"id":"c6q30","t":"حساب","m":"الرقم المشهور في تخزين البيانات","q":"كم حجم القطاع Sector الواحد في القرص الصلب؟","o":["512 بايت","1024 بايت","256 بايت","4096 بت"],"a":0,"p":115,"e":"حجم القطاع 512 بايت، وهو أصغر وحدة يمكن للقرص قراءتها أو كتابتها في التهيئة منخفضة المستوى."},{"id":"c6q31","t":"تعريف","m":"","q":"بماذا تُملأ القطاعات Sector بعد انتهاء التهيئة منخفضة المستوى؟","o":["بالرمز ASCII 229 (δ) أو بنمط اختبار Test pattern","بالملفات الأصلية للنظام","بأصفار فقط دون أي بيانات","بالبرامج المحملة من الإنترنت"],"a":0,"p":115,"e":"تُملأ القطاعات بعد التهيئة بالرمز ASCII 229 أو بنمط اختبار، وهذا يمحو أي بيانات قديمة."},{"id":"c6q32","t":"فخ","m":"","q":"صح أم خطأ: المسار Track والقطاع Sector مكونان منطقيان أنشأهما نظام التشغيل.","o":["خطأ، فكلاهما مكوّن مادي Physical على سطح القرص","صح، فهما مكونان منطقيان","صح، ولا علاقة لهما بالقرص","خطأ، لأن القطاع مادي والمسار منطقي"],"a":0,"p":115,"e":"المسار والقطاع مكوّنان ماديان Physical components تُنشئهما التهيئة منخفضة المستوى في المصنع."},{"id":"c6q38","t":"مقارنة","m":"مصنع ← مادي، نظام تشغيل ← منطقي","q":"أي مقارنة صحيحة بين التهيئة منخفضة المستوى وعالية المستوى؟","o":["المنخفضة تجريها المصانع وتُنشئ المسارات والقطاعات، والعالية يجريها نظام التشغيل وتُنشئ نظام الملفات","العكس: المنخفضة يجريها المستخدم والعالية يجريها المصنع","كلتاهما يجريها المصنع","كلتاهما يجريها نظام التشغيل"],"a":0,"p":115,"e":"منخفضة المستوى: مصنع، مسارات وقطاعات، بنية مادية. عالية المستوى: نظام التشغيل، كتل بايتات ونظام ملفات وعناقيد."},{"id":"c6q39","t":"مقارنة","m":"","q":"ما الفرق بين المسار Track والقطاع Sector؟","o":["المسار دائرة كاملة حول القرص، والقطاع جزء من المسار","القطاع دائرة كاملة، والمسار جزء منه","كلاهما نفس الشيء","المسار يوجد في SSD فقط"],"a":0,"p":115,"e":"المسار دائرة متحدة المركز حول سطح القرص، والقطاع جزء من هذا المسار بحجم 512 بايت."},{"id":"c6q33","t":"مقارنة","m":"","q":"ما الذي تنشئه التهيئة عالية المستوى High-level format؟","o":["كتل البايتات Block of bytes ونظام الملفات مثل FAT أو NTFS","المسارات والقطاعات على سطح القرص","منطقة الهبوط Land zone","موصل البيانات IDE"],"a":0,"p":116,"e":"التهيئة عالية المستوى تنشئ كتل البايتات ونظام الملفات FAT أو NTFS، ويجريها نظام التشغيل."},{"id":"c6q34","t":"تعريف","m":"","q":"ما العنقود Cluster في القرص الصلب؟","o":["أصغر وحدة تخزين يمكن أن يُخصص لها ملف على القرص","أكبر مساحة على القرص","عدد الرؤوس في القرص","سرعة دوران الأقراص"],"a":0,"p":116,"e":"العنقود هو أصغر وحدة تخزين في نظام الملفات، ويتكون من مجموعة قطاعات متجاورة."},{"id":"c6q35","t":"فخ","m":"","q":"صح أم خطأ: يمكن أن يشترك ملفان في نفس العنقود Cluster.","o":["خطأ، فالعنقود لا يمكن أن يُشارك بين ملفين","صح، إذا كان الملفان صغيرين","صح، إذا كان نظام الملفات NTFS","خطأ، لأن العنقود لا يوجد إلا في SSD"],"a":0,"p":116,"e":"العنقود لا يمكن أن يُشارك بين ملفين، فإن كان الملف أصغر من العنقود يبقى باقي العنقود مهدراً."},{"id":"c6q36","t":"حساب","m":"","q":"على أي شيء يعتمد حجم العنقود Cluster؟","o":["على حجم القسم Partition ونظام الملفات","على عدد الرؤوس فقط","على سرعة الدوران RPM","على حجم ذاكرة RAM"],"a":0,"p":116,"e":"حجم العنقود يعتمد على حجم القسم ونظام الملفات: القسم الأكبر قد يحتاج عناقيد أكبر."},{"id":"c6q37","t":"سيناريو","m":"","q":"تريد تهيئة قرصك عالي المستوى واختيار نظام الملفات. أي أداة تُجري هذه العملية؟","o":["أدوات نظام التشغيل مثل أدوات التهيئة والتقسيم","مصنع القرص فقط","برنامج الرسام","لوحة مفاتيح الحاسب"],"a":0,"p":116,"e":"التهيئة عالية المستوى تُجريها أدوات نظام التشغيل، وهي التي تكتب نظام الملفات على القرص."},{"id":"c6q40","t":"حساب","m":"","q":"ما مقاس القرص الصلب الشائع لأجهزة الحاسب المكتبي في الكتاب؟","o":["3.5 بوصة: عرض 4 بوصة وطول 5.75 بوصة","2.5 بوصة: عرض 2.75 وطول 4","1.8 بوصة فقط","5.25 بوصة: عرض 5 وطول 6"],"a":0,"p":116,"e":"قرص الحاسب المكتبي مقاس 3.5 بوصة، بعرض 4 بوصات وطول 5.75 بوصة."},{"id":"c6q41","t":"حساب","m":"","q":"ما مقاس القرص الصلب الشائع لأجهزة الحاسب المحمول في الكتاب؟","o":["2.5 بوصة: عرض 2.75 بوصة وطول 4 بوصات","3.5 بوصة: عرض 4 وطول 5.75","1.8 بوصة: عرض 1 وطول 2","5.25 بوصة"],"a":0,"p":116,"e":"قرص المحمول مقاس 2.5 بوصة، بعرض 2.75 بوصة وطول 4 بوصات، وهو أصغر من قرص المكتبي."},{"id":"c6q43","t":"فخ","m":"","q":"صح أم خطأ: القرص مقاس 3.5 بوصة أصغر من القرص 2.5 بوصة.","o":["خطأ، فـ 3.5 أكبر من 2.5 ويُستخدم في المكتبي","صح، فالرقم 3.5 أصغر من 2.5","صح، لأن 3.5 مخصص للمحمول","خطأ، لأنهما نفس الحجم تماماً"],"a":0,"p":116,"e":"الرقم 3.5 أكبر من 2.5، وقرص 3.5 بوصة هو الأكبر المخصص للمكتبي، و2.5 للمحمول."},{"id":"c6q42","t":"مقارنة","m":"","q":"أي مقاس قرص يظهر في الكتاب إلى جانب 3.5 و2.5 بوصة؟","o":["1.8 بوصة","5.25 بوصة","0.5 بوصة","12 بوصة"],"a":0,"p":117,"e":"الشكل يوضح ثلاثة مقاسات: 3.5 و2.5 و1.8 بوصة، والأخير للأجهزة فائقة الصغر."},{"id":"c6q44","t":"تعريف","m":"","q":"على أي تقنية تخزين تعتمد أقراص الحالة الصلبة SSD؟","o":["ذاكرة وميضية من نوع NAND flash","أقراص مغناطيسية دوارة","أقراص ضوئية بالليزر","شرائط مغناطيسية"],"a":0,"p":118,"e":"تعتمد SSD على ذاكرة NAND flash، وليس فيها أجزاء متحركة، لذلك زمن الوصول فيها شبه فوري."},{"id":"c6q45","t":"مقارنة","m":"550 مقابل 5000","q":"ما الفرق في سرعة النقل بين SSD عبر SATA وSSD عبر NVMe كما في الكتاب؟","o":["SATA تصل إلى 550 ميجابايت/ث، وNVMe تصل إلى 5000 ميجابايت/ث","SATA تصل 5000، وNVMe تصل 550","كلتاهما 160 ميجابايت/ث","SATA تصل 133، وNVMe تصل 300"],"a":0,"p":118,"e":"SSD عبر SATA يصل إلى 550 MB/s، وعبر NVMe يصل إلى 5000 MB/s، أي أسرع بقرابة تسعة أضعاف."},{"id":"c6q46","t":"مطابقة","m":"","q":"ما المكونات الثلاثة الرئيسية للقرص الصلب SSD؟","o":["المتحكم Controller، وذاكرة NAND flash، وذاكرة الكاش DRAM cache","الأقراص Platters، والرؤوس، والذراع","المعالج، واللوحة الأم، والمروحة","موصل الكهرباء، والجمبر، وكابل البيانات"],"a":0,"p":118,"e":"مكونات SSD: المتحكم Controller وذاكرة NAND flash وذاكرة الكاش DRAM cache، ويعمل بمفرده تقريباً كأنه حاسب صغير."},{"id":"c6q47","t":"مقارنة","m":"","q":"أي وصف صحيح لدور المتحكم Controller في SSD؟","o":["يدير عمليات القراءة والكتابة وتوزيع البيانات على شرائح NAND","يخزّن البيانات بشكل دائم بدلاً من NAND","يبرّد شرائح الذاكرة","يوصل القرص بالكهرباء فقط"],"a":0,"p":118,"e":"المتحكم هو عقل القرص: يدير القراءة والكتابة والتوزيع ومستوى التآكل، أما التخزين الدائم ففي شرائح NAND."},{"id":"c6q106","t":"سيناريو","m":"","q":"فنّي صيانة يريد أسرع قرص ممكن لجهاز مكتبي حديث، ولوحته بها منفذ M.2 يدعم PCIe 4.0. أي خيار يختار؟","o":["قرص M.2 NVMe على PCIe 4.0","قرص HDD مغناطيسي بسرعة 7200 لفة","قرص SATA بسرعة 600 ميجابايت","قرص خارجي على USB"],"a":0,"p":118,"e":"الأسرع هو M.2 NVMe على PCIe 4.0 لأنه يصل إلى آلاف الميجابايت في الثانية، مقابل 550 لـ SATA و160 لـ HDD."},{"id":"c6q48","t":"تعريف","m":"NOT AND","q":"من أي بوابة منطقية تُشتق تسمية ذاكرة NAND؟","o":["من بوابة NOT AND المنطقية","من بوابة OR فقط","من اختصار Non-Active New Disk","من اسم الشركة المصنعة"],"a":0,"p":119,"e":"NAND اختصار مشتق من بوابة NOT AND المنطقية، وهي ذاكرة غير متطايرة Nonvolatile memory."},{"id":"c6q49","t":"مطابقة","m":"S=1، M=2، T=3، Q=4","q":"أي ترتيب صحيح لعدد البتات في كل خلية Cell من خلايا NAND؟","o":["SLC بت واحد، MLC بتان، TLC ثلاثة بتات، QLC أربعة بتات","SLC أربعة بتات، QLC بت واحد","SLC بتان، MLC بت واحد","كلها بت واحد"],"a":0,"p":119,"e":"SLC خلية ببت واحد، MLC ببتين، TLC بثلاثة بتات، QLC بأربعة بتات في الخلية الواحدة."},{"id":"c6q50","t":"مقارنة","m":"","q":"كيف تختلف SLC عن QLC من حيث الأداء والسعر؟","o":["SLC أعلى موثوقية وأسرع وأغلى ثمناً، وQLC أقل تكلفة","SLC أرخص وأبطأ، وQLC أغلى وأسرع","كلتاهما بنفس السرعة والسعر","SLC أربع بتات وQLC بت واحد"],"a":0,"p":119,"e":"SLC خلية ببت واحد: أعلى موثوقية وسرعة وأعلى سعراً. QLC بأربعة بتات: أقل تكلفة لكن موثوقية وسرعة أقل."},{"id":"c6q51","t":"حساب","m":"من كيلوبايت إلى ميجابايت","q":"كم حجم البيانات الذي يمكن أن تخزنه شبكة Grid واحدة في ذاكرة NAND؟","o":["من 256 كيلوبايت إلى 4 ميجابايت","من 256 بايت إلى 4 بايت","من 256 ميجابايت إلى 4 جيجابايت","من 512 كيلوبايت فقط"],"a":0,"p":119,"e":"الشبكة الواحدة Grid تخزن من 256 كيلوبايت إلى 4 ميجابايت، وتتكون من مصفوفة من الكتل."},{"id":"c6q52","t":"سيناريو","m":"","q":"لماذا تُفضَّل أقراص SSD في الحاسبات المحمولة والأجهزة اللوحية؟","o":["لأنها صغيرة الحجم وخفيفة الوزن وقليلة استهلاك الطاقة وسريعة وبلا ضوضاء","لأنها أرخص من HDD بنفس السعة","لأنها تحتاج مروحة تبريد قوية","لأنها تعمل بالطاقة الشمسية"],"a":0,"p":119,"e":"مزايا SSD: حجم صغير ووزن خفيف واستهلاك طاقة أقل وسرعة عالية وعدم وجود أجزاء متحركة تُصدر ضوضاء."},{"id":"c6q53","t":"مطابقة","m":"مصفوفة ← كتل ← خلايا","q":"كيف تُنظَّم ذاكرة NAND من الداخل؟","o":["مصفوفة Array من الكتل، وكل كتلة مصفوفة من الخلايا، تُقرأ بصفحات Pages أو قطاعات","ملفات ومجلدات مباشرة بلا كتل","مسارات وقطاعات مغناطيسية","أقراص وأسطوانات"],"a":0,"p":119,"e":"NAND مصفوفة من الكتل Blocks، وكل كتلة مصفوفة من خلايا الذاكرة، والقراءة والكتابة تتم بصفحات Pages أو قطاعات Sectors."},{"id":"c6q54","t":"مطابقة","m":"خمسة أشكال","q":"أي مجموعة تمثل أشكال SSD المذكورة في الكتاب؟","o":["PCIe AIC و2.5 بوصة SATA وU.2 وmSATA وM.2","3.5 بوصة و5.25 بوصة فقط","IDE وSCSI فقط","SIMM وDIMM وRIMM"],"a":0,"p":120,"e":"أشكال SSD: بطاقة PCIe AIC، و2.5 بوصة SATA، وU.2، وmSATA، وM.2."},{"id":"c6q55","t":"تعريف","m":"","q":"لماذا أصبح شكل 2.5 بوصة هو الشكل القياسي لأقراص SSD؟","o":["لأنه يناسب مكان القرص الصلب في الحاسب ويستخدم نفس موصل SATA","لأنه أرخص أشكال SSD","لأنه الشكل الوحيد الذي يعمل مع NVMe","لأنه لا يحتاج كهرباء"],"a":0,"p":120,"e":"شكل 2.5 بوصة يسمح باستبدال قرص HDD مباشرة، فهو بنفس الحجم ويستخدم موصل SATA نفسه."},{"id":"c6q109","t":"سيناريو","m":"","q":"تريد استبدال قرص HDD في حاسب مكتبي بقرص SSD دون تغيير الكابل ولا مكان التركيب. أي شكل تختار؟","o":["2.5 بوصة SATA","M.2 2280 فقط","mSATA","PCIe AIC"],"a":0,"p":120,"e":"شكل 2.5 بوصة SATA صُمم أصلاً ليناسب مكان قرص HDD ويستخدم موصل SATA نفسه، فهو أسهل بديل."},{"id":"c6q56","t":"حساب","m":"الرقم قريب من 30 × 51 مم","q":"ما أبعاد قرص mSATA كما في الكتاب؟","o":["29.85 × 50.8 مم","22 × 80 مم","42 × 22 مم","80.15 × 22.15 مم"],"a":0,"p":121,"e":"أبعاد mSATA هي 29.85 × 50.8 مم تقريباً، وهو مصمم للأجهزة الرقيقة."},{"id":"c6q57","t":"تعريف","m":"","q":"أي موصل تستخدمه بطاقة mSATA؟","o":["موصل mini-PCIe","موصل 40 سناً IDE","موصل 288 سناً","موصل 15 سناً للكهرباء فقط"],"a":0,"p":121,"e":"mSATA تستخدم موصل mini-PCIe الموجود في اللوحات القديمة، ولذلك انتشرت سريعاً في الأجهزة الرقيقة."},{"id":"c6q58","t":"تعريف","m":"NGFF","q":"ما الاسم الكامل لشكل M.2؟","o":["Next Generation Form Factor","New Gigabyte Flash Format","Next Graphics File Format","Narrow Module Fixed Form"],"a":0,"p":121,"e":"M.2 يُعرف أيضاً باسم NGFF أي Next Generation Form Factor، وهو أحدث أشكال SSD."},{"id":"c6q59","t":"فخ","m":"","q":"صح أم خطأ: يمكن تركيب بطاقة M.2 في منفذ mSATA لأن شكلهما متقارب.","o":["خطأ، فالشكلان غير متوافقين ولو تقاربت الأبعاد","صح، لأن كلاهما بطاقة صغيرة","صح، بشرط نفس السعة","خطأ، لأن M.2 أكبر من كل الأقراص"],"a":0,"p":121,"e":"M.2 غير متوافق مع mSATA رغم التقارب الظاهري، ولكل منهما منفذ مختلف."},{"id":"c6q60","t":"مقارنة","m":"","q":"ما ميزة تركيب بطاقة M.2 في الحاسب؟","o":["تُثبَّت مباشرة على اللوحة الرئيسية دون أسلاك، وتدعم SATA وPCIe","تحتاج كابلين للبيانات والكهرباء","تُثبَّت خارج الصندوق","تحتاج مروحة مستقلة"],"a":0,"p":121,"e":"M.2 تُثبَّت مباشرة في منفذها على اللوحة الرئيسية دون أسلاك، وتدعم واجهتي SATA وPCIe."},{"id":"c6q61","t":"حساب","m":"","q":"لماذا تكون بطاقات M.2 الأطول أكبر سعة؟","o":["لأنها تحمل عدداً أكبر من شرائح NAND","لأنها أسرع في الدوران","لأنها تستخدم كهرباء أكثر فقط","لأنها تحتوي أقراصاً مغناطيسية صغيرة"],"a":0,"p":121,"e":"الطول الأكبر يعني مساحة أكبر لشرائح NAND، وبالتالي سعة تخزين أعلى."},{"id":"c6q110","t":"سيناريو","m":"","q":"حاسب محمول رقيق جداً لا يوجد به مكان لقرص 2.5 بوصة. ما الحل المناسب؟","o":["بطاقة M.2 تُثبَّت مباشرة على اللوحة دون أسلاك","قرص 3.5 بوصة","قرص IDE بكابل شريطي","قرص خارجي دائم بحجم كبير"],"a":0,"p":121,"e":"M.2 مخصص للأجهزة الرقيقة: يُثبَّت مباشرة على اللوحة الرئيسية دون أسلاك، ويدعم SATA وPCIe."},{"id":"c6q62","t":"حساب","m":"","q":"ما عرض بطاقة M.2 القياسي؟","o":["22 مم","80 مم","42 مم","110 مم"],"a":0,"p":122,"e":"عرض بطاقات M.2 هو 22 مم، والرقم الأول في التسمية يشير إلى العرض دائماً."},{"id":"c6q63","t":"حساب","m":"2242 ← 42، 2280 ← 80","q":"ماذا يعني الرقمان في تسمية بطاقة M.2 من نوع 2280؟","o":["عرض 22 مم وطول 80 مم","عرض 80 مم وطول 22 مم","سعة 22 جيجابايت وطول 80 مم","سرعة 22 واجهة و80 ميجابايت"],"a":0,"p":122,"e":"في تسمية M.2 يمثل أول رقمين العرض 22 مم، والرقمان التاليان الطول بالمليمتر، فـ 2280 أي 22 × 80 مم."},{"id":"c6q64","t":"مطابقة","m":"","q":"أي مجموعة تمثل أطوال بطاقات M.2 المذكورة في الكتاب؟","o":["2230 و2242 و2260 و2280 و22110","2242 و2280 فقط","2250 و2300","2210 و2220"],"a":0,"p":122,"e":"الأطوال المتاحة: 2230 و2242 و2260 و2280 و22110، وأشهرها 2242 (42 مم) و2280 (80 مم)."},{"id":"c6q111","t":"سيناريو","m":"","q":"تشتري بطاقة M.2 لجهازك، وتريد التأكد أنها ستدخل في المكان المخصص. ما المعلومة التي تحدد ذلك؟","o":["أبعاد البطاقة: العرض 22 مم والطول 42 أو 80 مم","عدد شرائح NAND فقط","لون البطاقة","نوع نظام الملفات"],"a":0,"p":122,"e":"التسمية تحدد الأبعاد: 2242 طولها 42 مم و2280 طولها 80 مم، والعرض 22 مم في كل الحالات."},{"id":"c6q65","t":"تعريف","m":"","q":"ما الواجهة Interface في أقراص التخزين؟","o":["الكابلات ونظام التوصيل بين القرص واللوحة الرئيسية","نظام الملفات المستخدم على القرص","عدد لفات القرص في الدقيقة","برنامج تشغيل القرص"],"a":0,"p":123,"e":"الواجهة هي وسيلة التوصيل والكابلات بين القرص واللوحة الرئيسية، وتحدد سرعة النقل وإمكانات التوصيل."},{"id":"c6q66","t":"مطابقة","m":"","q":"أي مجموعة تمثل واجهات الأقراص المذكورة في الكتاب؟","o":["ATA/IDE وSATA وSCSI وPCIe","USB وHDMI وVGA","FAT وNTFS وEXT","SLC وMLC وTLC"],"a":0,"p":123,"e":"واجهات الأقراص: ATA/IDE وSATA وSCSI وPCIe، ولكل منها متحكمات ومهايئات مختلفة."},{"id":"c6q67","t":"تعريف","m":"","q":"ما وظيفة المتحكم أو المهيئ Controller/Host adapter في الواجهة؟","o":["يدير تبادل البيانات بين القرص واللوحة الرئيسية","يحفظ البيانات بعد إغلاق الجهاز","يرسم واجهة المستخدم","يزود القرص بالكهرباء فقط"],"a":0,"p":123,"e":"المتحكم أو المهيئ هو الجزء الذي يدير تبادل البيانات بين القرص واللوحة الرئيسية بحسب نوع الواجهة."},{"id":"c6q68","t":"تعريف","m":"1986","q":"ما الاسم الكامل لـ PATA ومتى ظهرت؟","o":["Parallel Advanced Technology Attachment، وظهرت عام 1986","Personal Advanced Transfer Array، وظهرت عام 2004","Parallel Automatic Test Adapter، وظهرت عام 1995","Primary ATA، وظهرت عام 2003"],"a":0,"p":124,"e":"PATA تعني Parallel Advanced Technology Attachment، وظهرت عام 1986 بتعاون شركتي Compaq وWestern Digital."},{"id":"c6q69","t":"حساب","m":"","q":"إلى أي سرعة وصلت واجهة PATA؟","o":["133 ميجابايت في الثانية","150 ميجابايت في الثانية","600 ميجابايت في الثانية","5000 ميجابايت في الثانية"],"a":0,"p":124,"e":"أقصى سرعة لواجهة PATA هي 133 MB/s مع المعيار ATA-7 / UDMA-6."},{"id":"c6q70","t":"حساب","m":"قناتان × قرصان","q":"كم قرصاً أقصى يمكن توصيله بواجهة IDE في الحاسب؟","o":["أربعة أقراص: قرصان على كل قناة من قناتين","قرصان فقط","ستة أقراص","ثمانية أقراص"],"a":0,"p":124,"e":"كل قناة IDE تحمل قرصين (رئيسي وتابع)، وبوجود قناتين يصبح الأقصى أربعة أقراص."},{"id":"c6q71","t":"مقارنة","m":"","q":"ما مواصفات كابل بيانات PATA؟","o":["كابل شريطي بعرض 40 سناً، مع موصل كهرباء من 4 أسلاك","كابل رفيع بـ 7 أسنان","كابل بـ 15 سناً للبيانات","كابل ليفي بصري"],"a":0,"p":124,"e":"PATA تستخدم كابل شريطي Ribbon cable بموصل 40 سناً، وتغذيتها بكابل كهرباء من 4 أسلاك."},{"id":"c6q72","t":"فخ","m":"ATA-4 مقابل ATA-7","q":"أي معيار من معايير ATA يصل إلى 133 ميجابايت/ث؟","o":["ATA-7 / UDMA-6","ATA-4 / ATAPI","SATA-3","SAS-4"],"a":0,"p":124,"e":"ATA-4 / ATAPI أقدم وأبطأ، وأقصى سرعة 133 MB/s تخص ATA-7 / UDMA-6 مع كابل Ultra ATA."},{"id":"c6q73","t":"تعريف","m":"40 سلكاً ← 80 سلكاً","q":"ما الفرق بين كابل Ultra ATA ذي 40 سلكاً وكابل 80 سلكاً؟","o":["زيادة الأسلاك إلى 80 تقلل التداخل وتسمح بسرعات أعلى","كابل 80 سلكاً أبطأ من 40","كابل 80 سلكاً للكهرباء فقط","لا فرق بينهما إطلاقاً"],"a":0,"p":124,"e":"زيادة الأسلاك إلى 80 سلكاً (مع بقاء الموصل 40 سناً) تقلل التشويش وتسمح بمعدلات نقل أعلى في Ultra ATA."},{"id":"c6q107","t":"سيناريو","m":"","q":"جهاز قديم بكابل شريطي عريض، وتريد تركيب قرصين على نفس القناة. ما الخطوة اللازمة؟","o":["ضبط الجمبر ليصبح أحدهما رئيسياً والآخر تابعاً","تغيير نظام الملفات إلى NTFS","تركيب CRIMM في الفتحة الفارغة","تحديث برنامج NVMe"],"a":0,"p":124,"e":"في أقراص IDE/PATA تُضبط كتلة الجمبر لتحديد القرص الرئيسي Master والتابع Slave على القناة نفسها."},{"id":"c6q114","t":"سيناريو","m":"","q":"لوحة قديمة بها قناتان IDE، وركّبت عليها أربعة أقراص بالفعل. تريد إضافة قرص خامس. ما الحل؟","o":["تركيب بطاقة متحكم إضافية، لأن الحد الأقصى أربعة أقراص على IDE","تغيير الجمبر فقط","تركيب CRIMM","تحويل القرص إلى M.2"],"a":0,"p":124,"e":"IDE تدعم قرصين لكل قناة، أي أربعة أقراص كحد أقصى، ولإضافة المزيد يلزم متحكم إضافي مثل بطاقة SCSI أو SATA."},{"id":"c6q74","t":"مطابقة","m":"150 ← 300 ← 600","q":"أي ترتيب صحيح لسرعات أجيال SATA؟","o":["SATA1 = 150، SATA2 = 300، SATA3 = 600 ميجابايت/ث","SATA1 = 600، SATA3 = 150","SATA1 = 133، SATA2 = 300","كلها 150 ميجابايت/ث"],"a":0,"p":125,"e":"SATA1 بسرعة 150 MB/s، وSATA2 بسرعة 300، وSATA3 بسرعة 600 ميجابايت في الثانية."},{"id":"c6q75","t":"فخ","m":"7 بيانات، 15 كهرباء","q":"كم سناً في موصل بيانات SATA وكم في موصل الكهرباء؟","o":["7 أسنان للبيانات و15 سناً للكهرباء","40 سناً للبيانات و4 للكهرباء","15 للبيانات و7 للكهرباء","80 سناً للبيانات و15 للكهرباء"],"a":0,"p":125,"e":"SATA تستخدم كابل بيانات رفيعاً بـ 7 أسنان، وكابل كهرباء بـ 15 سناً، وقرصاً واحداً لكل موصل."},{"id":"c6q76","t":"مقارنة","m":"","q":"ما الذي يميز واجهة SCSI عن غيرها؟","o":["تحتاج بطاقة متحكم إضافية، وسعرها مرتفع، وتُستخدم في الخوادم ومحطات العمل بسرعات تصل 10000 لفة","أرخص الواجهات وأكثرها انتشاراً في المحمول","تعمل بالليزر","لا تحتاج كابلاً للبيانات"],"a":0,"p":125,"e":"SCSI واجهة عالية السعر والأداء، تحتاج بطاقة متحكم، وتُستخدم في الخوادم ومحطات العمل، وأقراصها تصل إلى 10000 RPM."},{"id":"c6q113","t":"سيناريو","m":"","q":"ركّبت قرص SATA جديداً ولم يعمل. راجعت الكابلين. ما الذي يجب أن تتحقق منه بالتحديد؟","o":["كابل بيانات بـ 7 أسنان، وكابل كهرباء بـ 15 سناً، وقرص واحد لكل موصل","كابل بيانات بـ 40 سناً وكهرباء بـ 4 أسلاك","كابل واحد يكفي للبيانات والكهرباء","لا حاجة لكابل الكهرباء"],"a":0,"p":125,"e":"SATA تحتاج كابل بيانات من 7 أسنان وكابل كهرباء من 15 سناً، ويُوصل قرص واحد بكل موصل بيانات."},{"id":"c6q77","t":"تعريف","m":"2004","q":"ما الاسم الكامل لـ SAS ومتى ظهرت؟","o":["Serial Attached SCSI، وظهرت عام 2004","Serial ATA System، وظهرت عام 1986","Small Attached Storage، وظهرت عام 2017","Solid Attached SATA، وظهرت عام 2000"],"a":0,"p":126,"e":"SAS تعني Serial Attached SCSI، وظهرت عام 2004 كنظام توصيل نقطة إلى نقطة Point-to-point."},{"id":"c6q78","t":"حساب","m":"","q":"كم اتصالاً مباشراً يمكن أن تدعمه واجهة SAS؟","o":["حتى 128 اتصالاً مباشراً","حتى 4 اتصالات فقط","حتى 7 اتصالات","حتى 10000 اتصال"],"a":0,"p":126,"e":"SAS تدعم حتى 128 اتصالاً مباشراً، وتعمل بنظام Full-duplex، وأقراصها بسرعات 7200 و15000 RPM."},{"id":"c6q108","t":"سيناريو","m":"","q":"شركة تريد أقراصاً لخادم يعمل باستمرار بسرعة دوران عالية جداً واتصالات متعددة. أي واجهة تناسبها؟","o":["SAS بسرعات 7200 و15000 لفة و128 اتصالاً مباشراً","SATA بسرعة 150 ميجابايت","IDE بكابل 40 سناً","USB خارجي"],"a":0,"p":126,"e":"SAS مصممة للخوادم: سرعات 7200 و15000 لفة، و128 اتصالاً مباشراً، وعمل Full-duplex."},{"id":"c6q79","t":"تعريف","m":"PCI-SIG 2003","q":"ما الاسم الكامل لـ PCIe ومتى ظهر؟","o":["Peripheral Component Interconnect Express، وظهر عام 2003 من منظمة PCI-SIG","Personal Computer Interface Extended، وظهر عام 1986","Parallel Connector Interface Express، وظهر عام 2017","Primary Card Interface Express، وظهر عام 2004"],"a":0,"p":127,"e":"PCIe تعني Peripheral Component Interconnect Express، وظهرت عام 2003 من منظمة PCI-SIG."},{"id":"c6q80","t":"مطابقة","m":"","q":"إلى أي جيل وصلت واجهة PCIe وأي الأجيال أكثر انتشاراً؟","o":["وصلت إلى الجيل 6.0 عام 2022، والأكثر شيوعاً 3.0 و4.0","وصلت إلى الجيل 2.0 فقط","وصلت إلى الجيل 10.0 عام 2010","توقفت عند الجيل الأول"],"a":0,"p":127,"e":"تطورت PCIe من 1.0 إلى 6.0 عام 2022، والجيلان 3.0 و4.0 هما الأكثر استخداماً في الأجهزة الحالية."},{"id":"c6q81","t":"تعريف","m":"","q":"ما المقصود بـ NVMe؟","o":["Non-Volatile Memory Express، وهو بروتوكول مصمم للتعامل مع ذاكرة الفلاش بسرعة عالية","New Video Memory Engine، خاص بكروت الشاشة","Non-Volatile Magnetic Extension، خاص بالأقراص المغناطيسية","Network Virtual Memory Express، خاص بالشبكات"],"a":0,"p":127,"e":"NVMe هو بروتوكول Non-Volatile Memory Express، صُمم للتواصل مع ذاكرة الفلاش بسرعة عالية بدلاً من بروتوكولات الأقراص القديمة."},{"id":"c6q82","t":"تعريف","m":"","q":"ما المقصود بالممرات Lanes في PCIe؟","o":["قنوات بيانات مستقلة يمكن أن تكون x1 أو x2 أو x4 أو x8 أو x16","عدد الأقراص الموصولة","عدد مرات إعادة التشغيل","درجة حرارة المنفذ"],"a":0,"p":127,"e":"الممرات Lanes هي قنوات البيانات في PCIe، وتُكتب x1 أو x2 أو x4 أو x8 أو x16، وكلما زادت زاد عرض النطاق."},{"id":"c6q83","t":"حساب","m":"x1 في الجيل الثالث","q":"كم يبلغ عرض النطاق للممر الواحد x1 في PCIe 3.0؟","o":["1 جيجابايت في الثانية","0.25 جيجابايت","4 جيجابايت","16 جيجابايت"],"a":0,"p":127,"e":"x1 في الجيل 3.0 يعطي نحو 1 GB/s، و0.25 للجيل الأول، و0.5 للثاني، و2 للرابع، و4 للخامس."},{"id":"c6q84","t":"حساب","m":"x4 × 4.0","q":"ما عرض النطاق لبطاقة M.2 تستخدم x4 على PCIe 4.0؟","o":["8 جيجابايت في الثانية","2 جيجابايت","4 جيجابايت","32 جيجابايت"],"a":0,"p":127,"e":"x1 في الجيل 4.0 يعطي 2 GB/s، وبضربها في 4 ممرات يصبح الناتج 8 GB/s."},{"id":"c6q85","t":"حساب","m":"x16 في الجيل الخامس","q":"ما أقصى عرض نطاق للممرات x16 في PCIe 5.0؟","o":["64 جيجابايت في الثانية","16 جيجابايت","32 جيجابايت","4 جيجابايت"],"a":0,"p":127,"e":"x16 تصل إلى 4 GB/s في الجيل الأول و8 في الثاني و16 في الثالث و32 في الرابع و64 في الخامس."},{"id":"c6q86","t":"فخ","m":"","q":"صح أم خطأ: زيادة عدد الممرات Lanes تقلل عرض النطاق الترددي.","o":["خطأ، فزيادة الممرات تزيد عرض النطاق لأن كل ممر قناة بيانات مستقلة","صح، فالممرات تستهلك الطاقة","صح، لأن الممرات تتعارض","خطأ، لأن الممرات لا تؤثر في السرعة"],"a":0,"p":127,"e":"كل ممر Lanes قناة بيانات مستقلة، فزيادتها من x1 إلى x16 تضاعف عرض النطاق أضعافاً."},{"id":"c6q87","t":"سيناريو","m":"","q":"قرأت في مواصفات SSD أنه NVMe 1.3c على PCIe 4.0 x4. ماذا يعني ذلك عملياً؟","o":["قرص M.2 سريع يعمل على أربعة ممرات من الجيل الرابع ببروتوكول NVMe","قرص مغناطيسي على كابل IDE","قرص SATA بسرعة 150 ميجابايت","قرص خارجي على USB"],"a":0,"p":129,"e":"PCIe 4.0 x4 NVMe تعني قرصاً من نوع M.2 عالي السرعة يعمل على أربعة ممرات من الجيل الرابع ببروتوكول NVMe."},{"id":"c6q88","t":"مطابقة","m":"","q":"ما مواصفات الشكل Form Factor لقرص Samsung 980 PRO في الجدول؟","o":["M.2 مقاس 2280","2.5 بوصة SATA","mSATA","PCIe AIC"],"a":0,"p":129,"e":"القرص بشكله M.2 2280، أي عرض 22 مم وطول 80 مم."},{"id":"c6q89","t":"تعريف","m":"","q":"ما نوع ذاكرة NAND في قرص 980 PRO كما في الجدول؟","o":["V-NAND بخلية ثلاثية البتات 3-bit MLC","NAND بخلية واحدة SLC","ذاكرة مغناطيسية","ذاكرة RAM متطايرة"],"a":0,"p":129,"e":"الجدول يذكر V-NAND 3-bit MLC، أي خلية تخزن ثلاثة بتات (وهو ما يسمى TLC تجارياً)."},{"id":"c6q90","t":"حساب","m":"7000 / 5000","q":"ما سرعة القراءة والكتابة التسلسلية القصوى لقرص 980 PRO؟","o":["قراءة 7000 ميجابايت/ث وكتابة 5000 ميجابايت/ث","قراءة 5000 وكتابة 7000","قراءة 550 وكتابة 520","قراءة 160 وكتابة 133"],"a":0,"p":129,"e":"القراءة التسلسلية تصل 7000 MB/s والكتابة 5000 MB/s، وهي أرقام تفوق SATA بمراحل."},{"id":"c6q91","t":"حساب","m":"","q":"ما معدل العمليات العشوائية Random في قرص 980 PRO؟","o":["مليون عملية إدخال وإخراج في الثانية 1000K IOPS","100 عملية فقط","10 آلاف عملية","100 مليون عملية"],"a":0,"p":129,"e":"الجدول يذكر 1,000K IOPS أي مليون عملية إدخال وإخراج عشوائية في الثانية."},{"id":"c6q92","t":"حساب","m":"","q":"كم حجم ذاكرة الكاش DRAM في نسخة 1 تيرابايت من قرص 980 PRO؟","o":["1 جيجابايت LPDDR4","512 ميجابايت","8 ميجابايت","256 كيلوبايت"],"a":0,"p":129,"e":"نسخة 1 تيرابايت بها 1 جيجابايت LPDDR4، ونسختا 500 و250 جيجابايت بهما 512 ميجابايت."},{"id":"c6q93","t":"حساب","m":"TBW","q":"ما مقدار البيانات التي يمكن كتابتها إجمالاً TBW لنسخة 1 تيرابايت من 980 PRO؟","o":["600 تيرابايت","150 تيرابايت","300 تيرابايت","600 جيجابايت"],"a":0,"p":129,"e":"TBW لنسخة 1TB هو 600TB، ولنسخة 500GB هو 300TB، ولنسخة 250GB هو 150TB."},{"id":"c6q94","t":"تعريف","m":"","q":"ما مدة الضمان Warranty لقرص 980 PRO في الجدول؟","o":["5 سنوات","سنة واحدة","10 سنوات","3 سنوات"],"a":0,"p":129,"e":"الضمان المذكور خمس سنوات، أو حتى الوصول إلى حد TBW، أيهما يحدث أولاً."},{"id":"c6q95","t":"حساب","m":"","q":"ما الأبعاد القصوى لقرص 980 PRO؟","o":["80.15 × 22.15 × 2.38 مم","29.85 × 50.8 مم","100 × 70 × 7 مم","42 × 22 مم"],"a":0,"p":129,"e":"الأبعاد القصوى 80.15 × 22.15 × 2.38 مم، وهي أبعاد بطاقة M.2 من نوع 2280."},{"id":"c6q96","t":"حساب","m":"","q":"ما مدى حرارة التشغيل Operating Temperature لقرص 980 PRO؟","o":["من 0 إلى 70 درجة مئوية","من -40 إلى 85 درجة","من 20 إلى 30 درجة","من 0 إلى 100 درجة"],"a":0,"p":129,"e":"حرارة التشغيل من 0 إلى 70 مئوية، أما حرارة التخزين غير التشغيلي فمن -40 إلى 85 مئوية."},{"id":"c6q97","t":"مقارنة","m":"","q":"عند تقييم أداء قرص HDD، أي اتجاه صحيح لكل مقياس؟","o":["السعة أكبر، وسرعة الدوران أعلى، والكاش أكبر، وزمن البحث والاستجابة أقل، ومعدل النقل الخارجي أعلى","السعة أقل وزمن البحث أعلى أفضل","سرعة الدوران أقل أفضل دائماً","الكاش أصغر أفضل"],"a":0,"p":130,"e":"الأفضل: سعة أكبر، سرعة دوران أعلى، كاش أكبر، زمن بحث ووصول أقل، معدل نقل خارجي أعلى."},{"id":"c6q98","t":"فخ","m":"","q":"صح أم خطأ: يمكن الحكم على جودة القرص الصلب من سعته وحدها.","o":["خطأ، فالسعة وحدها لا تكفي لتقييم القرص، بل تُقارن عدة مواصفات","صح، فالسعة هي المقياس الوحيد","صح، إذا كانت السعة كبيرة جداً","خطأ، لأن السعة لا تُذكر في المواصفات"],"a":0,"p":130,"e":"الكتاب يؤكد أن السعة وحدها لا تُقيّم القرص، بل تُقارن مع سرعة الدوران والكاش وزمن البحث ومعدل النقل."},{"id":"c6q99","t":"حساب","m":"60 ÷ 7200 ÷ 2","q":"قرص صلب سرعة دورانه 7200 لفة/دقيقة. كيف يُحسب متوسط زمن الاستجابة Average Latency؟","o":["دورة كاملة = 60 ÷ 7200 = 8.33 مللي ثانية، ونصفها = 4.17 مللي ثانية","دورة كاملة = 4.17، ونصفها 2.08","دورة كاملة = 7200 مللي ثانية","زمن الاستجابة = سرعة النقل ÷ السعة"],"a":0,"p":130,"e":"زمن الدورة الواحدة = 60 ثانية ÷ 7200 = 8.33 مللي ثانية، ومتوسط زمن الاستجابة نصف الدورة أي 4.17 مللي ثانية، وهو الرقم المذكور في جدول المثال."},{"id":"c6q100","t":"حساب","m":"","q":"في جدول المثال بمواصفات قرص، ما زمن البحث المتوسط Average Seek Time؟","o":["أقل من 9.0 مللي ثانية","أقل من 90 مللي ثانية","4.17 مللي ثانية","133 مللي ثانية"],"a":0,"p":130,"e":"زمن البحث المتوسط أقل من 9.0 مللي ثانية، ومتوسط زمن الاستجابة 4.17 مللي ثانية، فلا تخلط بينهما."},{"id":"c6q101","t":"مقارنة","m":"","q":"ما الفرق بين زمن البحث Seek Time وزمن الاستجابة Latency؟","o":["البحث هو زمن تحرك الرأس إلى المسار، والاستجابة زمن وصول القطاع المطلوب تحت الرأس","البحث هو سعة القرص، والاستجابة سرعته","لا فرق بينهما","الاستجابة تخص SSD فقط"],"a":0,"p":130,"e":"زمن البحث Seek Time: انتقال الرأس إلى المسار. زمن الاستجابة Latency: انتظار دوران القرص حتى يصل القطاع المطلوب تحت الرأس."},{"id":"c6q102","t":"تعريف","m":"","q":"ما المقصود بذاكرة المخزن المؤقت Buffer Memory أو الكاش في القرص الصلب؟","o":["ذاكرة مؤقتة داخل القرص تسرّع الوصول إلى البيانات المتكررة","ذاكرة RAM الرئيسية للجهاز","ذاكرة ROM للقرص","مساحة في نظام الملفات"],"a":0,"p":130,"e":"الكاش ذاكرة مؤقتة داخل القرص تحفظ بيانات متكررة لتقليل زمن الوصول، وكلما كبر حجمها كان أفضل."},{"id":"c6q103","t":"فخ","m":"Mbit مقابل MB","q":"قرص مواصفاته 133 Mbits/sec في معدل النقل الخارجي الأقصى. ما دقة هذا الرقم؟","o":["هو بالميجابت لا الميجابايت، فـ 133 ميجابت/ث تعادل نحو 16.6 ميجابايت/ث","هو 133 ميجابايت في الثانية تماماً","هو 133 جيجابايت في الثانية","هو 133 بت في الثانية"],"a":0,"p":130,"e":"الجدول يذكر Mbits/sec أي ميجابت، وبالقسمة على 8 تصبح نحو 16.6 ميجابايت في الثانية، فلا تخلطها بـ MB/s."},{"id":"c6q104","t":"سيناريو","m":"","q":"قرصان بنفس السعة 1 تيرابايت: الأول 5400 لفة/دقيقة وكاش 8 ميجابايت، والثاني 7200 لفة/دقيقة وكاش 64 ميجابايت. أيهما أفضل ولماذا؟","o":["الثاني، لأن سرعة دورانه أعلى وكاشه أكبر","الأول، لأن سرعته أقل استهلاكاً للطاقة فقط","متساويان تماماً لأن السعة واحدة","لا يمكن المقارنة بين قرصين"],"a":0,"p":130,"e":"السعة واحدة لكن الأداء يختلف: سرعة دوران أعلى وكاش أكبر يعنيان أداءً أفضل، وهذا يثبت أن السعة وحدها لا تكفي."},{"id":"c6q105","t":"ترتيب","m":"","q":"رتب خطوات تقييم قرص HDD من الأهم إلى الأقل في المقارنة السريعة كما يفهم من الكتاب:","o":["السعة، ثم نوع الواجهة، ثم سرعة الدوران، ثم حجم الكاش، ثم زمن البحث والاستجابة، ثم معدل النقل الخارجي","سرعة الدوران، ثم السعة، ثم اللون، ثم الوزن","السعر فقط","الضمان فقط"],"a":0,"p":130,"e":"المواصفات التي تُقارن بها الأقراص: السعة ونوع الواجهة وسرعة الدوران وحجم الكاش وزمن البحث وزمن الاستجابة ومعدل النقل الخارجي ونوع المشغّل."},{"id":"c6q115","t":"سيناريو","m":"","q":"صديقتك تريد شراء قرص 1 تيرابايت وتقول: كلها نفس الشيء لأن السعة واحدة. ما الرد الصحيح؟","o":["السعة وحدها لا تكفي، تُقارن سرعة الدوران وحجم الكاش وزمن البحث والواجهة","كلامها صحيح تماماً","المهم لون القرص فقط","السعة الأصغر أفضل دائماً"],"a":0,"p":130,"e":"تقييم القرص يعتمد على السعة ونوع الواجهة وسرعة الدوران وحجم الكاش وزمن البحث والاستجابة ومعدل النقل، لا على السعة وحدها."}]},{"n":4,"title":"الذاكرة الرئيسية RAM","qs":[{"m":"","t":"مقارنة","q":"ما النوعان المستخدمان من الذاكرة العشوائية RAM في الحاسب؟","e":"الكتاب يذكر نوعين: ذاكرة الوصول العشوائي الثابتة SRAM والديناميكية DRAM.","p":82,"o":["SRAM الثابتة وDRAM الديناميكية","ROM وPROM","SIMM وDIMM","EDO وSDRAM فقط"],"a":0,"id":"c4q1"},{"m":"Static = ثابتة بلا إنعاش = أسرع.","t":"مقارنة","q":"ما سبب كون SRAM أسرع من DRAM؟","e":"SRAM الثابتة أسرع لأنها لا تحتاج إلى إنعاش، لكنها أكثر تكلفة.","p":82,"o":["لأنها لا تتطلب تحديثاً أو إنعاشاً Refresh","لأنها أرخص ثمناً","لأنها أكبر سعة","لأنها تُستخدم مع الذاكرة الرئيسية"],"a":0,"id":"c4q2"},{"m":"","t":"فخ","q":"صح أم خطأ: SRAM أرخص من DRAM ولذلك تستخدم في الذاكرة الرئيسية.","e":"SRAM أسرع وأغلى، فتُستخدم في ذاكرة المخبأ L1 وL2 وL3، أما الذاكرة الرئيسية فتُصنع من DRAM الأرخص.","p":82,"o":["خطأ، SRAM أكثر تكلفة وتستخدم في ذاكرة المخبأ Cache","صح، فهي الأرخص","صح، لأنها الأكبر سعة","خطأ، لأنها تستخدم في ROM"],"a":0,"id":"c4q3"},{"m":"","t":"سيناريو","q":"مصنّع يريد ذاكرة المخبأ L2 للمعالج بأسرع أداء ممكن. أي نوع يختار؟","e":"ذاكرة المخبأ L1 وL2 وL3 تُصنع من SRAM لأنها الأسرع.","p":82,"o":["SRAM","DRAM","ROM","RIMM"],"a":0,"id":"c4q4"},{"m":"","t":"سيناريو","q":"يريد مصنّع ذاكرة رئيسية كبيرة السعة وبسعر رخيص. أي نوع من الذاكرة يناسبه؟","e":"DRAM أرخص، فتُصنع منها الذاكرة الرئيسية أو RAM الأكبر في السعة.","p":82,"o":["DRAM","SRAM","ذاكرة المخبأ","ذاكرة ROM"],"a":0,"id":"c4q5"},{"m":"","t":"تعريف","q":"ما معنى حالة الانتظار Wait State في الذاكرة DRAM؟","e":"DRAM تحتاج لإنعاش كل عدد من النانو ثانية، وخلال هذه الفترة لا يستطيع المعالج الوصول إليها، وتُسمى حالة الانتظار.","p":82,"o":["الوقت الذي لا تستطيع فيه وحدة المعالجة الوصول إلى الذاكرة أثناء إنعاشها","الوقت الذي يتوقف فيه الحاسب عن العمل تماماً","الوقت المستغرق لإقلاع النظام","الوقت اللازم لتركيب الذاكرة"],"a":0,"id":"c4q6"},{"m":"","t":"فخ","q":"ما الذي يميّز DRAM عن SRAM من ناحية الإنعاش؟","e":"DRAM تحتاج إنعاشاً دورياً، أما SRAM فلا تحتاجه.","p":82,"o":["تحتاج DRAM إلى إنعاش كل عدد من النانو ثانية","لا تحتاج DRAM إلى إنعاش","تحتاج SRAM إلى إنعاش دائم","كلاهما لا يحتاج إلى إنعاش"],"a":0,"id":"c4q7"},{"m":"","t":"مقارنة","q":"أي ذاكرة تُعدّ متطايرة Volatile؟","e":"ذاكرة RAM بنوعيها متطايرة أي تفقد محتواها بانقطاع التيار، أما ROM فغير متطايرة.","p":82,"o":["RAM بنوعيها","ROM","كلاهما غير متطاير","ROM فقط"],"a":0,"id":"c4q8"},{"m":"","t":"فخ","q":"انقطع التيار الكهربائي فجأة أثناء العمل. أي جملة صحيحة؟","e":"RAM متطايرة، وROM غير متطايرة ولا تفقد ما بها.","p":82,"o":["تفقد ذاكرة RAM ما بها بينما تحتفظ ROM بمحتواها","تحتفظ RAM بمحتواها وتفقد ROM","تفقد الذاكرتان محتواهما","تحتفظ الذاكرتان بمحتواهما"],"a":0,"id":"c4q9"},{"m":"","t":"مطابقة","q":"عندما يُذكر لفظ الذاكرة العشوائية RAM في الحاسب فالمقصود تلقائياً:","e":"الكتاب: عندما يُذكر لفظ RAM في الحاسب فالمعنى ينسحب تلقائياً إلى الذاكرة الرئيسية.","p":82,"o":["الذاكرة الرئيسية","ذاكرة المخبأ فقط","القرص الصلب","ذاكرة ROM"],"a":0,"id":"c4q10"},{"m":"","t":"تعريف","q":"لماذا تُعدّ الذاكرة الرئيسية ذاكرة البرامج أو ذاكرة المستخدم؟","e":"يعتمد عليها النظام وبالأخص المعالج في تخزين البيانات والأوامر أثناء عمليات التنفيذ.","p":82,"o":["لأنها تخزّن البيانات والأوامر أثناء المعالجة أو تنفيذ البرامج","لأنها تخزن البيانات إلى الأبد","لأنها تحفظ نظام التشغيل فقط","لأنها لا تتصل بالمعالج"],"a":0,"id":"c4q11"},{"m":"","t":"فخ","q":"صح أم خطأ: الذاكرة الرئيسية تصنع في الأساس على هيئة رقاقات من الذاكرة الديناميكية DRAM.","e":"الكتاب يذكر أن RAM تُصنع على هيئة شرائح من الذاكرة الديناميكية.","p":82,"o":["صح","خطأ، تُصنع من SRAM فقط","خطأ، تصنع من ROM","خطأ، تصنع من الأقراص الصلبة"],"a":0,"id":"c4q12"},{"id":"c4q76","t":"مقارنة","m":"","q":"أي ذاكرة تُستخدم في مستويات المخبأ L1 وL2 وL3؟","o":["SRAM","DRAM","ROM","ذاكرة الفلاش"],"a":0,"p":82,"e":"SRAM هي ذاكرة المخبأ بجميع مستوياتها L1 وL2 وL3 لأنها الأسرع ولا تحتاج إنعاشاً."},{"id":"c4q84","t":"مقارنة","m":"","q":"أي مقارنة صحيحة بين SRAM وDRAM من حيث السعة والسعر والاستخدام؟","o":["SRAM أسرع وأغلى وأقل سعة وتُستخدم للمخبأ، وDRAM أرخص وأكبر سعة وتُستخدم للذاكرة الرئيسية","SRAM أرخص وأكبر سعة وتُستخدم للذاكرة الرئيسية","DRAM أسرع وأغلى وتُستخدم للمخبأ","كلتاهما نفس السعر والسعة"],"a":0,"p":82,"e":"SRAM سريعة ومكلفة وسعتها أقل، فتُستخدم في المخبأ. DRAM أرخص وأكبر سعة، فتُستخدم في الذاكرة الرئيسية."},{"id":"c4q85","t":"فخ","m":"","q":"صح أم خطأ: كل من SRAM وDRAM يحتاج إلى إنعاش Refresh دوري.","o":["خطأ، فDRAM وحدها تحتاج الإنعاش، وSRAM لا تحتاجه","صح، كلتاهما تحتاج إنعاشاً","صح، لكن SRAM أكثر إنعاشاً","خطأ، فSRAM هي التي تحتاج الإنعاش"],"a":0,"p":82,"e":"DRAM تحتاج إنعاشاً كل جزء من الثانية، وأثناءه لا يستطيع المعالج الوصول إليها فتحدث حالة الانتظار Wait State. SRAM لا تحتاج إنعاشاً."},{"m":"","t":"تعريف","q":"ما اسم المكوّن الذي يحمل شرائح الذاكرة ويُركَّب في فتحة الذاكرة؟","e":"تُصنع الذاكرة على هيئة وحدات (ألواح) Modules تُثبت فوقها مجموعة من الشرائح.","p":83,"o":["لوح الذاكرة Module","الركيزة Substrate","سطح التبريد","وحدة ALU"],"a":0,"id":"c4q13"},{"m":"","t":"تعريف","q":"ما الاسم الآخر لفتحات الذاكرة Memory Slots في الكتاب؟","e":"ألواح الذاكرة تُركّب في أماكن تسمى بنوك Banks أو فتحات ذاكرة Memory Slots.","p":83,"o":["بنوك Banks","Sockets","Notches","Modules"],"a":0,"id":"c4q14"},{"m":"بنوك × حجم اللوح.","t":"حساب","q":"لوحة رئيسية فيها 4 بنوك، وكل لوح ذاكرة يحمل 256 ميجابايت. ما أقصى حجم كلي بحسب القاعدة في الكتاب؟","e":"الحجم الكلي = عدد البنوك × حجم الشريحة الواحدة = 4 × 256 = 1024 MB.","p":83,"o":["1024 ميجابايت","256 ميجابايت","512 ميجابايت","2048 ميجابايت"],"a":0,"id":"c4q15"},{"m":"","t":"حساب","q":"لوحة بها 2 بنك، وحجم اللوح 512 ميجابايت. كم الحجم الكلي الذي يمكن استيعابه؟","e":"عدد البنوك × حجم الوحدة = 2 × 512 = 1024.","p":83,"o":["1024 ميجابايت","512 ميجابايت","256 ميجابايت","2048 ميجابايت"],"a":0,"id":"c4q16"},{"m":"","t":"تعريف","q":"ما الذي يحدده منفذ الذاكرة (فتحة الذاكرة)؟","e":"تُحدد منافذ الذاكرة نوع الذاكرة والحجم الكلي الذي يُمكن للجهاز استيعابه.","p":83,"o":["نوع الذاكرة والحجم الكلي الذي يمكن للجهاز استيعابه","سرعة المروحة","نوع القرص الصلب","نظام التشغيل فقط"],"a":0,"id":"c4q17"},{"m":"","t":"تعريف","q":"الشرائح Chipsets على لوح الذاكرة تُصنع على هيئة:","e":"الشرائح تُصنع من دوائر متكاملة IC مغلفة على هيئة Dual in-line package DIP.","p":83,"o":["دوائر متكاملة IC مغلفة على هيئة DIP","أسطوانات معدنية","لوحات مطبوعة دون دوائر","شرائح ضوئية"],"a":0,"id":"c4q18"},{"id":"c4q63","t":"حساب","m":"8 شرائح × 64 ميجابايت","q":"لوح ذاكرة يحمل 8 شرائح، سعة كل شريحة 64 ميجابايت. ما سعة اللوح الكلية؟","o":["512 ميجابايت","64 ميجابايت","128 ميجابايت","4096 ميجابايت"],"a":0,"p":83,"e":"سعة اللوح = عدد الشرائح × سعة الشريحة = 8 × 64 = 512 ميجابايت."},{"id":"c4q68","t":"حساب","m":"","q":"لوحة رئيسية بها 3 بنوك Banks، وركّبت في كل بنك لوحاً سعته 1 جيجابايت. ما الحجم الكلي؟","o":["3 جيجابايت","1 جيجابايت","6 جيجابايت","512 ميجابايت"],"a":0,"p":83,"e":"الحجم الكلي = عدد البنوك × حجم اللوح = 3 × 1 = 3 جيجابايت."},{"m":"","t":"سيناريو","q":"يلاحظ فنّي أن لوح الذاكرة له فتحة صغيرة في حافة التوصيل تمنع تركيبه معكوساً. ما اسمها؟","e":"فتحات Notch على حافة التوصيل تحدد نوع الذاكرة وتساعد في التركيب الصحيح.","p":84,"o":["Notch","Connector","Bank","Module"],"a":0,"id":"c4q19"},{"m":"","t":"مقارنة","q":"ما وظيفة الفتحة Notch على لوح الذاكرة؟","e":"يوجد على حافة لوح الذاكرة موصلات وفتحة Notch أو أكثر، ويحدد عددها وأماكنها نوع الذاكرة.","p":84,"o":["تحدد نوع اللوح وتمنع تركيبه في فتحة غير مناسبة","تبريد الشرائح","زيادة سعة الذاكرة","تقليل الاستهلاك"],"a":0,"id":"c4q20"},{"m":"","t":"تعريف","q":"ما معنى SIMM وكم عرض ناقل البيانات الذي استخدمته؟","e":"SIMM استخدمت ناقل بيانات 32 بت.","p":84,"o":["Single In-Line Memory Module وناقل 32 بت","Single In-Line Memory Module وناقل 64 بت","Dual In-Line Memory Module وناقل 32 بت","Rambus In-Line Memory Module وناقل 64 بت"],"a":0,"id":"c4q21"},{"m":"","t":"سيناريو","q":"لوح ذاكرة له 30 سناً بمقياس 3.5 بوصة وشرائحه على جانب واحد. من أي نوع؟","e":"SIMM أنتج بشكلين: 30 سناً بمقياس 3.5 بوصة، و72 سناً بمقياس 4.25 بوصة، وشرائحه على جانب واحد.","p":84,"o":["SIMM","DIMM","RIMM","SO-DIMM 260"],"a":0,"id":"c4q22"},{"m":"","t":"فخ","q":"ما أشكال SIMM التي أنتجت؟","e":"الكتاب يذكر شكلين لـ SIMM: 30 سناً بمقياس 3.5 بوصة و72 سناً بمقياس 4.25 بوصة.","p":84,"o":["30 سناً (3.5 بوصة) و72 سناً (4.25 بوصة)","72 سناً و168 سناً","30 سناً و240 سناً","184 سناً و288 سناً"],"a":0,"id":"c4q23"},{"m":"","t":"فخ","q":"صح أم خطأ: ألواح SIMM تُستخدم حالياً في الحاسبات الحديثة.","e":"الكتاب يذكر أن هذا النوع لم يعد مستخدماً حالياً.","p":84,"o":["خطأ، فلم تعد مستخدمة حالياً","صح، فهي الأكثر انتشاراً","صح، في الحاسبات المحمولة فقط","خطأ، فهي لم توجد أصلاً"],"a":0,"id":"c4q24"},{"id":"c4q69","t":"مقارنة","m":"32 مقابل 64","q":"ما الفرق بين SIMM وDIMM في عرض ناقل البيانات؟","o":["SIMM بناقل 32 بت، وDIMM بناقل 64 بت","SIMM بناقل 64 بت، وDIMM بناقل 32 بت","كلاهما 32 بت","كلاهما 64 بت"],"a":0,"p":84,"e":"SIMM تعمل بناقل 32 بت، وDIMM تعمل بناقل 64 بت، ولهذا حلت DIMM محلها في الأجهزة الحديثة."},{"m":"","t":"تعريف","q":"ما الاسم الكامل لـ DIMM وكم عرض الناقل المستخدم؟","e":"DIMM تستخدم ناقل بيانات بعرض 64 بت.","p":85,"o":["Dual In-line Memory Module وناقل 64 بت","Dual In-line Memory Module وناقل 32 بت","Double Data Memory Module وناقل 64 بت","Direct In-line Memory Module وناقل 128 بت"],"a":0,"id":"c4q25"},{"m":"Dual = جانبان.","t":"مقارنة","q":"ما أوضح فرق بين SIMM 72 سناً وDIMM؟","e":"DIMM تشبه SIMM ذات 72 نقطة لكن شرائحها على الجانبين، وهي بعرض 64 بت.","p":85,"o":["DIMM تحتوي شرائح على جانبي اللوح، وSIMM على جانب واحد","DIMM بلا شرائح","SIMM تحمل 168 سناً دائماً","DIMM تستخدم ناقل 32 بت"],"a":0,"id":"c4q26"},{"m":"","t":"سيناريو","q":"لوح ذاكرة SDRAM تقليدي بشرائح على الجانبين. كم نقطة اتصال به؟","e":"DIMM التقليدية من SDRAM تحمل 168 نقطة اتصال.","p":85,"o":["168","72","184","240"],"a":0,"id":"c4q27"},{"m":"كل جيل يرفع العدد.","t":"مطابقة","q":"أي ترتيب لعدد الموصلات في DIMM صحيح كما ورد في الكتاب؟","e":"الكتاب يذكر 168 لـ SDRAM و184 لـ DDR1 و240 لـ DDR2 و288 لـ DDR4.","p":85,"o":["SDRAM 168، DDR1 184، DDR2 240، DDR4 288","SDRAM 184، DDR1 168، DDR2 240، DDR4 288","SDRAM 168، DDR1 240، DDR2 184، DDR4 288","SDRAM 288، DDR1 240، DDR2 184، DDR4 168"],"a":0,"id":"c4q28"},{"m":"","t":"مطابقة","q":"أي نوع DIMM يحمل 288 موصلاً؟","e":"DDR4 يحتوي على 288 موصلاً.","p":85,"o":["DDR4","DDR1","DDR2","SDRAM"],"a":0,"id":"c4q29"},{"m":"","t":"فخ","q":"يوجد في الحاسبات المحمولة شكلان شائعان من DIMM. ما هما؟","e":"الكتاب يذكر شكلين في الحاسبات المحمولة: microDIMM وSmall Outline DIMM (SO-DIMM).","p":85,"o":["microDIMM وSO-DIMM","RIMM وSIMM","CRIMM وDDR","microSIMM وSO-RIMM"],"a":0,"id":"c4q30"},{"m":"","t":"مطابقة","q":"كم سناً في ألواح microDIMM للمحمول؟","e":"الكتاب: ألواح microDIMM تحتوي على 144 سناً.","p":85,"o":["144","72","204","260"],"a":0,"id":"c4q31"},{"m":"","t":"تعريف","q":"ما اسم نوع الذاكرة الذي يشبه DIMM لكنه يُصنع على هيئة وحدات ذات 184 سناً وتغطى شرائحه بغطاء معدني؟","e":"RIMM: Rambus In-line Memory Module، تشبه DIMM لكن ذات 184 سناً وتُغطى شرائحها بغطاء معدني لتسريب الحرارة.","p":85,"o":["RIMM","SIMM","SO-DIMM","EDO"],"a":0,"id":"c4q32"},{"m":"","t":"سيناريو","q":"لماذا تُغطى شرائح RIMM بغطاء معدني؟","e":"الغطاء المعدني يسرّب الحرارة ويبرد الشرائح.","p":85,"o":["لتسريب الحرارة وتبريد الشرائح","لتقليل الحجم","لزيادة عدد الأسنان","لتمييزها عن SIMM فقط"],"a":0,"id":"c4q33"},{"id":"c4q70","t":"فخ","m":"","q":"صح أم خطأ: كل ألواح DIMM لها نفس عدد الموصلات مهما اختلف نوع الذاكرة.","o":["خطأ، فالعدد يختلف: SDRAM 168، وDDR1 184، وDDR2 وDDR3 240، وDDR4 288","صح، فكلها 168","صح، فكلها 240","خطأ، لأن كلها 184"],"a":0,"p":85,"e":"عدد الموصلات يختلف بحسب نوع الذاكرة، ولهذا لا تتبادل الألواح بين الفتحات."},{"id":"c4q72","t":"فخ","m":"","q":"لوح DIMM بـ 288 موصلاً في الحاسب المكتبي. لأي نوع ينتمي؟","o":["DDR4","DDR3","DDR2","SDRAM"],"a":0,"p":85,"e":"288 موصلاً تخص DDR4 في المكتبي، و240 تخص DDR2 وDDR3، و184 تخص DDR1، و168 تخص SDRAM."},{"id":"c4q82","t":"ترتيب","m":"184 ← 240 ← 240 ← 288","q":"رتب أنواع DIMM المكتبي تصاعدياً حسب عدد الموصلات:","o":["DDR1 ثم DDR2 ثم DDR3 ثم DDR4","DDR4 ثم DDR3 ثم DDR2 ثم DDR1","DDR2 ثم DDR1 ثم DDR3 ثم DDR4","DDR3 ثم DDR4 ثم DDR1 ثم DDR2"],"a":0,"p":85,"e":"التصاعدي: DDR1 (184) ثم DDR2 (240) ثم DDR3 (240) ثم DDR4 (288). لاحظ تساوي DDR2 وDDR3."},{"m":"","t":"تعريف","q":"ما اسم ذاكرة EDO وما الذي يميزها؟","e":"EDO نوع من الذاكرة غير المتزامنة، أي أنها تعمل بسرعة مختلفة ومستقلة عن ذاكرة النظام.","p":86,"o":["Extended Data Out، ذاكرة غير متزامنة تعمل بسرعة مستقلة عن ذاكرة النظام","Extra Data Out، ذاكرة متزامنة مع المعالج","Extended Double Output، تعمل بتردد مضاعف","Electronic Data Optic، تعمل بالضوء"],"a":0,"id":"c4q35"},{"m":"","t":"فخ","q":"صح أم خطأ: ذاكرة EDO ما زالت تُصنّع وتُستخدم حالياً.","e":"الكتاب: لا تُستخدم ولا يتم تصنيعها حالياً.","p":86,"o":["خطأ، فلا تُستخدم ولا يتم تصنيعها حالياً","صح، فهي الأكثر استخداماً","صح، في الحاسبات الحديثة فقط","خطأ، لأنها لم تُصنَّع قط"],"a":0,"id":"c4q36"},{"m":"S = Synchronous = Same speed مع المعالج.","t":"مقارنة","q":"ما معنى أن SDRAM متزامنة (Synchronous) بينما EDO غير متزامنة؟","e":"ذاكرة SDRAM تعمل متزامنة مع سرعة المعالج، أما EDO فتعمل بسرعة مختلفة ومستقلة عن ذاكرة النظام.","p":86,"o":["SDRAM تعمل بنفس سرعة المعالج، وEDO تعمل بسرعة مستقلة عن النظام","SDRAM أبطأ من المعالج","EDO تعمل بنفس سرعة المعالج","كلاهما يعمل بسرعة مستقلة"],"a":0,"id":"c4q37"},{"m":"","t":"سيناريو","q":"جهاز قديم بمعالج Pentium II يحتاج ذاكرة DIMM ذات 168 سناً بنوتشين. أي نوع هذا؟","e":"SDRAM انتشرت مع Pentium 2 و3، وتحتوي 168 سناً، وتتميز بوجود فتحتين Notches متباعدتين.","p":86,"o":["SDRAM","RDRAM","DDR","EDO فقط"],"a":0,"id":"c4q38"},{"m":"","t":"فخ","q":"صح أم خطأ: ذاكرة SDRAM تتميز بوجود فتحة Notch واحدة في المنتصف.","e":"SDRAM لها فتحتان Notches متباعدتان في الحافة، أما DDR ففتحة واحدة في المنتصف.","p":86,"o":["خطأ، فهي تتميز بفتحتين متباعدتين","صح، فهي مثل DDR","خطأ، لأنها بلا Notch","خطأ، فيها ثلاث فتحات"],"a":0,"id":"c4q39"},{"m":"","t":"مطابقة","q":"ما الأسماء المستعملة لوصف سرعات SDRAM في الكتاب؟","e":"سرعات SDRAM كانت 66 أو 100 أو 133 ميجاهرتز وتُوصف بـ PC66 وPC100 وPC133.","p":86,"o":["PC66 وPC100 وPC133","PC66 وPC400 وPC800","PC1600 وPC2100","PC66 وPC133 وPC266"],"a":0,"id":"c4q40"},{"id":"c4q73","t":"مطابقة","m":"","q":"أي نوع من الذاكرة يُصنع بأشكال SIMM ذات 72 سناً وSO-DIMM ذات 168 سناً (نادرة)؟","o":["EDO","DDR4","RDRAM","SRAM"],"a":0,"p":86,"e":"EDO ظهرت بأشكال SIMM 72 وSO-DIMM 168 النادرة، وزمن وصولها 50 إلى 60 نانوثانية، ولم تُصنع بعدها."},{"id":"c4q74","t":"حساب","m":"نانوثانية لا مللي ثانية","q":"ما زمن الوصول Access Time لذاكرة EDO كما في الكتاب؟","o":["من 50 إلى 60 نانوثانية","من 50 إلى 60 مللي ثانية","من 5 إلى 6 نانوثانية","من 500 إلى 600 نانوثانية"],"a":0,"p":86,"e":"زمن وصول EDO من 50 إلى 60 نانوثانية، وهو أبطأ بكثير من الأجيال التالية."},{"id":"c4q75","t":"تعريف","m":"","q":"ما معنى أن ذاكرة SDRAM متزامنة Synchronous؟","o":["تعمل بنفس سرعة وتوقيت المعالج وتنتظر دورته","تعمل بسرعة مستقلة عن المعالج","تحتاج إنعاشاً يدوياً","تعمل بالطاقة الشمسية"],"a":0,"p":86,"e":"Synchronous أي متزامنة مع المعالج: تعمل على نفس إيقاع النبضات، بعكس EDO غير المتزامنة."},{"id":"c4q80","t":"تعريف","m":"","q":"ماذا تعني PC100 وPC133 في ذاكرة SDRAM؟","o":["تردد ساعة الناقل بالميجاهرتز: 100 و133","سعة الذاكرة بالميجابايت","عدد الموصلات","جهد التشغيل"],"a":0,"p":86,"e":"PC66 وPC100 وPC133 تشير إلى تردد ساعة الناقل 66 و100 و133 ميجاهرتز."},{"m":"العدد لا يكفي، انظر عدد النوتشات.","t":"فخ","q":"صح أم خطأ: RIMM وDDR1 DIMM لهما نفس عدد الموصلات 184 فيمكن تبديلهما في نفس الفتحة.","e":"التطابق في عدد الموصلات لا يعني التوافق؛ RIMM لها فتحتا Notch في المنتصف وDDR لها فتحة واحدة، ولكل نوع منفذ خاص.","p":87,"o":["خطأ، فالفتحات والمواصفات والنوتشات مختلفة ولا يصح تبديلهما","صح، فعدد الموصلات واحد","صح، لأنهما يعملان بنفس الفتحة","خطأ، لأن RIMM بلا موصلات"],"a":0,"id":"c4q34"},{"m":"","t":"مقارنة","q":"ما موضع الفتحتين Notches في RDRAM وفي SDRAM؟","e":"RDRAM لها فتحتان متجاورتان في منتصف الحافة، وSDRAM لها فتحتان متباعدتان.","p":87,"o":["في RDRAM متجاورتان في المنتصف، وفي SDRAM متباعدتان","في RDRAM متباعدتان، وفي SDRAM متجاورتان","كلاهما فتحة واحدة","كلاهما في طرف اللوح"],"a":0,"id":"c4q41"},{"m":"","t":"تعريف","q":"ما اسم ذاكرة RDRAM كاملاً وعلى أي شكل تُصنع؟","e":"RDRAM أو DRDRAM تُسمى Direct Rambus DRAM وتُصمم على الشكل RIMM وانتشرت مع Pentium 4.","p":87,"o":["Direct Rambus DRAM على شكل RIMM","Rapid DRAM على شكل DIMM","Random DRAM على شكل SIMM","Rambus Data Rate Memory على شكل SO-DIMM"],"a":0,"id":"c4q42"},{"m":"C = Continuity.","t":"سيناريو","q":"لوحة رئيسية بها 4 فتحات RIMM، وركبت عليها لوحتين فقط. ماذا يلزم للفتحتين الفارغتين؟","e":"يجب أن تكون كل فتحات RIMM بها وحدات ذاكرة، وإن لم توجد فيتطلب ذلك تركيب شرائح فارغة Continuity RIMM CRIMM.","p":87,"o":["تركيب شرائح فارغة CRIMM","لا شيء، تعمل اللوحة بدونها","تركيب ألواح SDRAM","تغطية الفتحات بالورق فقط"],"a":0,"id":"c4q43"},{"m":"","t":"فخ","q":"صح أم خطأ: في لوحة RDRAM يمكن ترك فتحات RIMM فارغة دون أي ملء.","e":"يجب أن تكون كل فتحات RIMMs بها وحدات ذاكرة، وإلا يلزم CRIMM لكي تعمل الوحدات المركبة.","p":87,"o":["خطأ، يجب ملؤها بوحدة ذاكرة أو CRIMM","صح، فهي اختيارية","صح، إذا كانت الفتحة الأخيرة","خطأ، يجب ملؤها بألواح SIMM"],"a":0,"id":"c4q44"},{"m":"Double = مرتين في كل ذبذبة.","t":"تعريف","q":"ماذا يعني Double Data Rate في ذاكرة DDR؟","e":"DDR تؤدي عمليتين خلال الذبذبة الواحدة أي في مقدمة الذبذبة ومؤخرتها.","p":87,"o":["تنفذ عمليتين خلال الذبذبة الكهربية الواحدة، في مقدمتها ومؤخرتها","تعمل بضعف حجم الذاكرة","تحتوي ضعف عدد الأسنان","تحتوي لوحين على اللوح الواحد"],"a":0,"id":"c4q45"},{"m":"","t":"مقارنة","q":"ما الشبه والفرق بين DDR وSDRAM من حيث التصميم؟","e":"DDR مطابقة لأبعاد DIMM لكنها تحتوي عدداً مختلفاً من الأسنان، ولها فتحة Notch واحدة في منتصف الحافة.","p":87,"o":["نفس أبعاد DIMM لكن عدد أسنان مختلف وفتحة Notch واحدة","نفس عدد الأسنان وفتحتان","أبعاد مختلفة تماماً وعدد أسنان واحد","لا تحتوي DDR على فتحات"],"a":0,"id":"c4q46"},{"m":"","t":"فخ","q":"صح أم خطأ: يمكن تركيب لوح DDR في منفذ SDRAM لأن أبعادهما واحدة.","e":"تطابق الأبعاد لا يعني التوافق؛ لأن DDR تحتوي عدداً مختلفاً من الأسنان فلا يمكن تركيبها على منافذ DIMM العادية.","p":87,"o":["خطأ، فلأن عدد الأسنان مختلف لها منافذ خاصة","صح، فالأبعاد متطابقة","صح، بشرط أن تكون السرعة متقاربة","خطأ، لأن DDR أكبر حجماً بكثير"],"a":0,"id":"c4q47"},{"id":"c4q86","t":"مطابقة","m":"266 ← 800","q":"ما سرعات ذاكرة RDRAM المذكورة في الكتاب؟","o":["266 و400 و533 و600 و800 ميجابايت في الثانية","66 و100 و133 ميجاهرتز فقط","1600 و2133 و3200 MT/s","150 و300 و600 ميجابايت في الثانية"],"a":0,"p":87,"e":"RDRAM تعمل بسرعات 266 و400 و533 و600 و800 ميجابايت في الثانية، وتُصنع على شكل RIMM."},{"m":"","t":"مطابقة","q":"أي زوج يطابق عدد الموصلات في الحاسب المحمول SO-DIMM؟","e":"الكتاب: SO-DIMM لـ DDR1 و DDR2 ذو 200 سن، DDR3 ذو 204، DDR4 ذو 260.","p":88,"o":["DDR1: 200، DDR2: 200، DDR3: 204، DDR4: 260","DDR1: 204، DDR2: 260","DDR1: 260، DDR2: 204","DDR1: 144، DDR2: 288"],"a":0,"id":"c4q48"},{"m":"","t":"مطابقة","q":"كم سناً في DIMM للنوع DDR3؟","e":"DDR3 ذو 240 سن لسطح المكتب (و204 للمحمول).","p":88,"o":["240","184","288","168"],"a":0,"id":"c4q49"},{"m":"","t":"فخ","q":"DDR2 وDDR3 لهما نفس عدد الأسنان 240 في الحاسب المكتبي. أي جملة صحيحة؟","e":"الكتاب يذكر DDR2 و DDR3 بـ 240 سناً، لكن SO-DIMM لـ DDR2 200 ولـ DDR3 204، وهما جيلان مختلفان.","p":88,"o":["العدد واحد لكنهما نوعان مختلفان لا يتبادلان تلقائياً","هما نوع واحد","DDR3 أقدم من DDR2","لهما نفس عدد الأسنان في المحمول 200"],"a":0,"id":"c4q50"},{"m":"","t":"تعريف","q":"ماذا تعني الوحدة MT/s؟","e":"MT/s تعني معدل البيانات لناقل الذاكرة، وتُستخدم MHz كبديل لها في المواصفات الفنية.","p":88,"o":["معدل البيانات Data rate لناقل الذاكرة","معدل تبريد الذاكرة","سعة الذاكرة","عدد الأسنان"],"a":0,"id":"c4q51"},{"m":"معدل البيانات × 8.","t":"حساب","q":"ذاكرة DDR3 بمعدل بيانات 1600 MT/s. ما معدل النقل (عرض النطاق) بوحدة MB/s؟","e":"معدل النقل = معدل البيانات × 8 = 1600 × 8 = 12800 MB/s.","p":88,"o":["12800 MB/s","1600 MB/s","3200 MB/s","6400 MB/s"],"a":0,"id":"c4q52"},{"m":"","t":"حساب","q":"ذاكرة DDR2 بمعدل بيانات 800 MT/s. ما معدل النقل؟","e":"800 × 8 = 6400 MB/s.","p":88,"o":["6400 MB/s","800 MB/s","3200 MB/s","12800 MB/s"],"a":0,"id":"c4q53"},{"m":"","t":"حساب","q":"ذاكرة DDR بمعدل بيانات 400 MT/s. ما معدل النقل؟","e":"400 × 8 = 3200 MB/s، وهو ما يوافق مدى الجدول 2.1 إلى 3.2 GB/s.","p":88,"o":["3200 MB/s","400 MB/s","1600 MB/s","6400 MB/s"],"a":0,"id":"c4q54"},{"m":"الساعة ×2 ثم ×8.","t":"حساب","q":"ناقل ذاكرة DDR2 بتردد ساعة ناقل 400 MHz. ما معدل النقل؟ (الخطوتان: ضرب تردد الناقل في 2 ثم الناتج في 8)","e":"معدل البيانات = 400 × 2 = 800 MT/s، ومعدل النقل = 800 × 8 = 6400 MB/s.","p":88,"o":["6400 MB/s","3200 MB/s","800 MB/s","12800 MB/s"],"a":0,"id":"c4q55"},{"m":"","t":"حساب","q":"ناقل ذاكرة DDR3 بساعة 800 MHz. ما معدل النقل؟","e":"800 × 2 = 1600 MT/s ثم 1600 × 8 = 12800 MB/s.","p":88,"o":["12800 MB/s","6400 MB/s","1600 MB/s","25600 MB/s"],"a":0,"id":"c4q56"},{"m":"","t":"حساب","q":"ذاكرة DDR4 بمعدل بيانات 3200 MT/s. ما معدل النقل بوحدة GB/s؟","e":"3200 × 8 = 25600 MB/s، أي نحو 25.6 GB/s.","p":88,"o":["25.6 GB/s تقريباً","3.2 GB/s","6.4 GB/s","12.8 GB/s"],"a":0,"id":"c4q57"},{"m":"","t":"فخ","q":"زميلك يقول إن ذاكرة 1600 MT/s تنقل 1600 ميجابايت في الثانية. ما الخطأ في قوله؟","e":"MT/s هو معدل البيانات، ولكي نحصل على معدل النقل بالميجابايت نضربه في 8.","p":88,"o":["يجب ضرب معدل البيانات في 8 فتصبح 12800 MB/s","يجب القسمة على 8","يجب ضربه في 2 فقط","لا خطأ فيه"],"a":0,"id":"c4q58"},{"m":"","t":"مطابقة","q":"أي ترتيب لجهد التشغيل Voltage من الأعلى إلى الأقل صحيح؟","e":"الجهد ينخفض مع كل جيل: 3.3 ثم 2.5/2.6 ثم 1.8 ثم 1.35/1.5 ثم 1.2 فولت.","p":88,"o":["SDRAM 3.3 ثم DDR 2.5/2.6 ثم DDR2 1.8 ثم DDR3 1.35/1.5 ثم DDR4 1.2","DDR4 ثم DDR3 ثم DDR2 ثم DDR ثم SDRAM","DDR 3.3 ثم SDRAM 1.2","DDR2 2.5 ثم DDR3 1.8"],"a":0,"id":"c4q59"},{"m":"","t":"سيناريو","q":"أي نوع ذاكرة يعمل بأقل جهد في الجدول؟","e":"جدول الخصائص يذكر DDR4 بجهد 1.2 فولت وهو الأقل.","p":88,"o":["DDR4 بـ 1.2 فولت","DDR3 بـ 1.5 فولت","DDR2 بـ 1.8 فولت","SDRAM بـ 3.3 فولت"],"a":0,"id":"c4q60"},{"m":"","t":"مطابقة","q":"ما قيم الجلب المسبق Prefetch لأنواع الذاكرة في الجدول؟","e":"الجدول يذكر القيم 1n و2n و4n و8n و8n للأنواع بالترتيب.","p":88,"o":["SDRAM 1n، DDR 2n، DDR2 4n، DDR3 8n، DDR4 8n","SDRAM 2n، DDR 4n، DDR2 8n","كلها 1n","DDR 1n، DDR2 2n، DDR3 4n"],"a":0,"id":"c4q61"},{"m":"","t":"تعريف","q":"ما معنى عرض النطاق الترددي Bandwidth للذاكرة؟","e":"معدل النقل الذي يُحسب بضرب معدل البيانات في 8 يُسمى أيضاً عرض النطاق الترددي للذاكرة.","p":88,"o":["معدل النقل بالميجابايت في الثانية MB/s","عدد الأسنان","سعة الذاكرة","جهد التشغيل"],"a":0,"id":"c4q62"},{"id":"c4q64","t":"حساب","m":"التردد × 8","q":"ذاكرة SDRAM تعمل بتردد 133 ميجاهرتز، أي PC133. ما معدل النقل التقريبي لها؟","o":["نحو 1064 ميجابايت في الثانية","نحو 133 ميجابايت","نحو 266 ميجابايت","نحو 12800 ميجابايت"],"a":0,"p":88,"e":"SDRAM تنقل نبضة واحدة في الدورة، فمعدل البيانات 133 MT/s، ومعدل النقل = 133 × 8 = 1064 MB/s تقريباً، وهو داخل مدى 0.8 إلى 1.3 جيجابايت في الجدول."},{"id":"c4q65","t":"حساب","m":"ساعة الناقل × 2 × 8","q":"ذاكرة DDR تعمل بساعة ناقل 200 ميجاهرتز. ما معدل النقل؟","o":["3200 ميجابايت في الثانية","1600 ميجابايت","400 ميجابايت","6400 ميجابايت"],"a":0,"p":88,"e":"DDR تنقل مرتين في الدورة: 200 × 2 = 400 MT/s، ثم 400 × 8 = 3200 MB/s."},{"id":"c4q66","t":"حساب","m":"","q":"ذاكرة DDR4 بمعدل بيانات 2133 MT/s. ما معدل النقل بالجيجابايت في الثانية تقريباً؟","o":["نحو 17 جيجابايت/ث","نحو 1.7 جيجابايت/ث","نحو 21 جيجابايت/ث فقط لا غير","نحو 2133 جيجابايت/ث"],"a":0,"p":88,"e":"2133 × 8 = 17064 ميجابايت أي نحو 17 جيجابايت في الثانية، وهو ما يوافق مدى 17 إلى 21.3 في الجدول."},{"id":"c4q67","t":"حساب","m":"الجلب المسبق 8n","q":"ناقل ذاكرة DDR3 يعمل بساعة 200 ميجاهرتز ومعامل الجلب المسبق فيه 8n. ما معدل البيانات الناتج؟","o":["1600 MT/s","200 MT/s","800 MT/s","3200 MT/s"],"a":0,"p":88,"e":"معامل الجلب المسبق 8n يعني ثمانية نقلات لكل دورة: 200 × 8 = 1600 MT/s، وهذا هو DDR3-1600."},{"id":"c4q71","t":"مطابقة","m":"","q":"أي زوج صحيح لعدد موصلات SO-DIMM في الحاسب المحمول؟","o":["SO-DIMM DDR4 = 260، وSO-DIMM DDR3 = 204","SO-DIMM DDR4 = 204، وDDR3 = 260","SO-DIMM DDR4 = 288، وDDR3 = 240","كلاهما 200"],"a":0,"p":88,"e":"SO-DIMM: DDR1 وDDR2 بـ 200، وDDR3 بـ 204، وDDR4 بـ 260. أما 288 و240 فهما للمكتبي."},{"id":"c4q77","t":"سيناريو","m":"","q":"تريد ترقية ذاكرة حاسب محمول حديث نوع DDR4. أي شكل وكم موصلاً تطلب؟","o":["SO-DIMM بعدد 260 موصلاً","DIMM بعدد 288 موصلاً","SIMM بعدد 72 موصلاً","RIMM بعدد 184 موصلاً"],"a":0,"p":88,"e":"المحمول يستخدم SO-DIMM، وDDR4 في هذا الشكل بـ 260 موصلاً، أما 288 فمقاس المكتبي."},{"id":"c4q78","t":"فخ","m":"","q":"DDR2 وDDR3 كلاهما 240 موصلاً في المكتبي. ما الذي يمنع تركيبهما في نفس الفتحة؟","o":["اختلاف موضع الفتحة Notch واختلاف الجهد والمواصفات","لا شيء يمنعهما","اختلاف لون اللوح فقط","اختلاف السعة فقط"],"a":0,"p":88,"e":"تشابه عدد الموصلات لا يعني التوافق: موضع الـ Notch والجهد (1.8 مقابل 1.5) والمواصفات تختلف، فلا يتبادلان."},{"id":"c4q79","t":"حساب","m":"133 ← 8n","q":"ذاكرة DDR4 بساعة ناقل 200 ميجاهرتز ومعامل جلب مسبق 8n. ما معدل البيانات؟","o":["1600 MT/s","400 MT/s","2133 MT/s","3200 MT/s"],"a":0,"p":88,"e":"200 × 8 = 1600 MT/s كأقل معدل في مدى DDR4، وتصل إلى 2133 و3200 بترددات ناقل أعلى."},{"id":"c4q81","t":"مقارنة","m":"MHz مقابل MT/s","q":"ما الفرق بين MHz وMT/s في مواصفات الذاكرة؟","o":["MHz تردد الساعة، وMT/s معدل البيانات أي عدد النقلات في الثانية","MT/s تردد الساعة، وMHz معدل البيانات","كلاهما الشيء نفسه تماماً","MT/s وحدة سعة"],"a":0,"p":88,"e":"MHz تصف تردد الساعة، وMT/s تصف معدل البيانات (عدد النقلات في الثانية). معدل النقل = معدل البيانات × 8."},{"id":"c4q83","t":"سيناريو","m":"","q":"قرأت على لوح ذاكرة اسم PC3-12800. أي نوع هو وما معدل بياناته؟","o":["DDR3 بمعدل 1600 MT/s ومعدل نقل 12800 ميجابايت/ث","DDR2 بمعدل 800 MT/s","DDR4 بمعدل 3200 MT/s","SDRAM بـ 133 ميجاهرتز"],"a":0,"p":88,"e":"PC3 تعني DDR3، والرقم 12800 هو معدل النقل بالميجابايت، وبالقسمة على 8 يصبح معدل البيانات 1600 MT/s."}]}];
+const KEY='cm_quiz_ch46_v1';
+const Q={};DATA.forEach(c=>c.qs.forEach(q=>{Q[q.id]=q;q.ch=c.n}));
+let mem=null;
+function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return mem||{session:null,wrong:[]}}
+let S=load();
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const app=$('app');
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+const AR='٠١٢٣٤٥٦٧٨٩';const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const L=['أ','ب','ج','د'];
+let cfg={ch:null,n:20,mode:'order'};
+const TK='cm_quiz_theme';
+let TH={theme:'dark',pal:'ocean'};
+try{const x=JSON.parse(localStorage.getItem(TK));if(x)TH=Object.assign(TH,x)}catch(e){}
+function applyTheme(){document.documentElement.setAttribute('data-theme',TH.theme);document.documentElement.setAttribute('data-pal',TH.pal);
+ $('bt').textContent=TH.theme==='dark'?'☀️ الوضع الفاتح':'🌙 الوضع الداكن';
+ $('bp').textContent=TH.pal==='ocean'?'🎨 أزرق ← أخضر':'🎨 نيلي ← بنفسجي';
+ try{localStorage.setItem(TK,JSON.stringify(TH))}catch(e){}}
+function toggleTheme(){TH.theme=TH.theme==='dark'?'light':'dark';applyTheme()}
+function togglePal(){TH.pal=TH.pal==='ocean'?'royal':'ocean';applyTheme()}
+let tt=null;
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+const PRAISE=['أحسنتِ! 🌟','إجابة ممتازة 👏','فاهمة المعلومة صح ✨','استمري، أنتِ في الطريق الصحيح 🚀','رائع، تفكير سليم 💡','برافو عليكِ 🎯'];
+const SOFT=['لا بأس، الخطأ جزء من التعلم 💪','قريبة جداً، راجعي المعلومة وكملي 🌱','كل خطأ الآن يعني نقطة أقل في الامتحان 📚','لا تقلقي، السؤال دخل بنك المراجعة وسترجعين له 🔁'];
+function cheerFor(ok,st){if(ok){if(st>=5)return '🔥🔥 '+ar(st)+' إجابات صحيحة متتالية! أنتِ مشتعلة!';if(st>=3)return '🔥 '+ar(st)+' إجابات صحيحة متتالية!';return PRAISE[Math.floor(Math.random()*PRAISE.length)]}return SOFT[Math.floor(Math.random()*SOFT.length)]}
+function confetti(){const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cols=['#38bdf8','#34d399','#818cf8','#c084fc','#fbbf24','#f472b6'];
+ const P=Array.from({length:150},()=>({x:Math.random()*c.width,y:-Math.random()*c.height*.6,w:6+Math.random()*7,h:8+Math.random()*8,v:2+Math.random()*4,s:(Math.random()-.5)*3,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+ let f=0;(function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=p.s;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+ if(++f<220)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+const HERO=`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="28" y="28" width="44" height="44" rx="7" fill="rgba(255,255,255,.18)"/><rect x="40" y="40" width="20" height="20" rx="3" fill="#fff"/><path d="M38 28V12M50 28V8M62 28V12M38 72v16M50 72v20M62 72v16M28 38H12M28 50H8M28 62H12M72 38h16M72 50h20M72 62h16"/></g></svg>`;
+
+
+function goHome(){closeModal();if(S.session&&!S.session.done){askResume();return}home()}
+function askResume(){
+  closeModal();
+  const s=S.session;
+  const pos=s.mode==='single'?'سؤال رقم '+ar(s.seen.length):'السؤال '+ar(s.idx+1)+' من '+ar(s.ids.length);
+  const m=document.createElement('div');m.className='modal';m.id='rm';
+  m.innerHTML=`<div class="card"><h2>عندك جلسة لم تكتمل</h2><p>${esc(s.label)}<br>وصلتِ إلى ${pos}، والنتيجة حتى الآن ${ar(s.score)}.</p><div class="row"><button class="btn" onclick="resume()">▶ أكمل من حيث توقفت</button><button class="btn sec" onclick="startOver()">ابدأ من جديد</button></div></div>`;
+  document.body.appendChild(m);
+}
+function closeModal(){const m=$('rm');if(m)m.remove()}
+function resume(){closeModal();renderQ()}
+function startOver(){closeModal();S.session=null;save();home()}
+
+function home(){
+  const ready=DATA.filter(c=>c.qs.length);
+  if(cfg.ch===null)cfg.ch=ready.length?ready[0].n:null;
+  const cur=DATA.find(c=>c.n===cfg.ch);
+  const maxN=cur?cur.qs.length:0;
+  app.innerHTML=`<div class="hero">${HERO}<div><h2>أهلاً بكِ يا بطلة الصيانة! 💪</h2><p>اختاري فصلاً وابدئي. كل سؤال تحلينه خطوة أقرب للنجاح.</p></div></div><div class="card"><h2>ابدأ اختباراً جديداً</h2>
+  <div class="lbl">١) اختاري الفصل</div><div class="chips">${DATA.map(c=>`<button class="chip ${c.n===cfg.ch?'on':''}" ${c.qs.length?'':'disabled'} onclick="setCh(${c.n})">الفصل ${ar(c.n)}: ${esc(c.title)}${c.qs.length?'':' (قريباً)'}</button>`).join('')}</div>
+  <div class="lbl">٢) عدد الأسئلة</div><div class="chips">${[20,50,70,100].map(n=>`<button class="chip ${cfg.n===n?'on':''}" ${n>maxN?'disabled':''} onclick="setN(${n})">${ar(n)}</button>`).join('')}</div>
+  <div class="lbl">٣) طريقة الحل</div><div class="modes">
+  <button class="mode ${cfg.mode==='order'?'on':''}" onclick="setM('order')">📑 بالترتيب<small>الأسئلة بترتيب ورود موضوعاتها في الكتاب</small></button>
+  <button class="mode ${cfg.mode==='shuffle'?'on':''}" onclick="setM('shuffle')">🔀 عشوائي<small>أسئلة بترتيب مخلوط</small></button>
+  <button class="mode ${cfg.mode==='single'?'on':''}" onclick="setM('single')">🎯 سؤال واحد في كل مرة من الفصل كله<small>سؤال عشوائي من كل الفصل، تكملين طالما تريدين، بدون عدد محدد</small></button></div>
+  <div class="row"><button class="btn" ${cur?'':'disabled'} onclick="begin()">ابدأ ▶</button><button class="btn sec" onclick="reviewHome()">📕 بنك المراجعة <span class="badge">${ar(S.wrong.length)}</span></button></div></div>
+  <div class="card muted">كل إجابة خاطئة تُحفظ تلقائياً في بنك المراجعة. تقدمك يُحفظ تلقائياً، ولو أغلقتِ الصفحة ترجعين لنفس المكان.</div>`;
+}
+function setCh(n){cfg.ch=n;const c=DATA.find(x=>x.n===n);if(cfg.n>c.qs.length)cfg.n=20;home()}
+function setN(n){cfg.n=n;home()}
+function setM(m){cfg.mode=m;home()}
+function mkOrder(ids){const o={};ids.forEach(id=>o[id]=shuf([0,1,2,3]));return o}
+function begin(){
+  const c=DATA.find(x=>x.n===cfg.ch);let ids=c.qs.map(q=>q.id);
+  let label=`الفصل ${ar(c.n)} - `;
+  if(cfg.mode==='order'){ids=ids.slice(0,cfg.n);label+=`${ar(cfg.n)} سؤال بالترتيب`}
+  else if(cfg.mode==='shuffle'){ids=shuf(ids).slice(0,cfg.n);label+=`${ar(cfg.n)} سؤال عشوائي`}
+  else{label+='سؤال واحد في كل مرة'}
+  newSession({mode:cfg.mode,ids:ids,label});
+}
+function newSession(o){
+  if(!o.ids.length){return reviewHome()}
+  const s={mode:o.mode,ids:o.mode==='single'?[]:o.ids,pool:o.ids,label:o.label,idx:0,score:0,answers:{},order:mkOrder(o.ids),seen:[],cur:null,done:false,missed:[],review:!!o.review};
+  S.session=s;
+  if(s.mode==='single')pickNext();
+  save();renderQ();
+}
+function pickNext(){
+  const s=S.session;let left=s.pool.filter(id=>!s.seen.includes(id));
+  if(!left.length){s.seen=[];left=s.pool.slice()}
+  s.cur=left[Math.floor(Math.random()*left.length)];s.seen.push(s.cur);
+}
+function curId(){const s=S.session;return s.mode==='single'?s.cur:s.ids[s.idx]}
+function renderQ(){
+  const s=S.session;if(!s)return home();
+  const id=curId();const q=Q[id];const ans=s.answers[id];
+  const total=s.mode==='single'?s.pool.length:s.ids.length;
+  const done=s.mode==='single'?Object.keys(s.answers).length:s.idx+(ans!==undefined?1:0);
+  const pct=s.mode==='single'?Math.min(100,Math.round(Object.keys(s.answers).length/total*100)):Math.round(done/total*100);
+  const ord=s.order[id];
+  const opts=ord.map((oi,pos)=>{
+    let cls='';if(ans!==undefined){if(oi===q.a)cls='ok';else if(oi===ans)cls='no'}
+    return `<button class="opt ${cls}" ${ans!==undefined?'disabled':''} onclick="pick(${oi})"><b>${L[pos]}</b><span>${esc(q.o[oi])}</span></button>`}).join('');
+  let fb='';
+  if(ans!==undefined){const ok=ans===q.a;
+    fb=`<div class="fb"><div class="h ${ok?'ok':'no'}">${ok?'✅ إجابة صحيحة':'❌ إجابة خاطئة | الصحيحة: '+L[ord.indexOf(q.a)]}</div><div class="cheer">${esc((s.cheers&&s.cheers[id])||'')}</div><div>${esc(q.e)}</div><span class="pg">📖 صفحة ${ar(q.p)} من الكتاب</span>${q.m?`<div class="mt">💡 ${esc(q.m)}</div>`:''}</div>`}
+  const last=s.mode!=='single'&&s.idx===s.ids.length-1;
+  app.innerHTML=`<div class="card"><div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="top"><span>${esc(s.label)}</span><span>${s.mode==='single'?'سؤال '+ar(s.seen.length):'سؤال '+ar(s.idx+1)+' من '+ar(total)}</span><span>⭐ ${ar(s.score)}${s.mode==='single'?' / '+ar(Object.keys(s.answers).length):''}</span></div>
+  <span class="tag">${esc(q.t)} · الفصل ${ar(q.ch)}</span><div class="q">${esc(q.q)}</div>${opts}${fb}
+  <div class="row">${ans!==undefined?`<button class="btn" onclick="next()">${last?'عرض النتيجة':'السؤال التالي ◀'}</button>`:''}<button class="btn sec" onclick="finish()">إنهاء وعرض النتيجة</button></div></div>`;
+}
+function pick(oi){
+  const s=S.session;const id=curId();if(s.answers[id]!==undefined)return;
+  s.answers[id]=oi;const q=Q[id];
+  s.cheers=s.cheers||{};if(oi===q.a){s.streak=(s.streak||0)+1}else{s.streak=0}s.cheers[id]=cheerFor(oi===q.a,s.streak);
+  if(oi===q.a){s.score++;if(s.review){S.wrong=S.wrong.filter(x=>x!==id)}}
+  else{s.missed.push(id);if(!S.wrong.includes(id))S.wrong.push(id)}
+  save();renderQ();
+}
+function next(){
+  const s=S.session;
+  if(s.mode==='single'){pickNext()}
+  else{if(s.idx>=s.ids.length-1)return finish();s.idx++;const tn=s.ids.length;[[.25,'ربع الطريق! بداية رائعة 🌟'],[.5,'نصف الاختبار خلص! كملي، أنتِ تقدرين 🚀'],[.75,'باقي القليل! الإنجاز قريب 🏁']].forEach(m=>{if(s.idx===Math.floor(tn*m[0])&&tn>=8)toast(m[1])})}
+  save();renderQ();window.scrollTo(0,0);
+}
+function finish(){
+  const s=S.session;if(!s)return home();
+  s.done=true;save();
+  const answered=Object.keys(s.answers).length;const total=s.mode==='single'?answered:s.ids.length;
+  const pct=total?Math.round(s.score/total*100):0;
+  const trophy=pct>=90?'🏆':pct>=75?'🥇':pct>=50?'🎖️':'🌱';
+  if(pct>=50)setTimeout(confetti,200);
+  const msg=pct>=90?'ممتاز جداً! 🌟':pct>=75?'أداء قوي 👏':pct>=50?'جيد، راجعي الأخطاء 💪':'بداية جيدة، وبنك المراجعة سيساعدك على التحسن في المرة القادمة 📚';
+  const miss=s.missed.map(id=>Q[id]);
+  app.innerHTML=`<div class="card center"><div class="trophy">${trophy}</div><h2>انتهى الاختبار، أحسنتِ على إكماله!</h2><div class="score">${ar(s.score)} / ${ar(total)}</div><div class="bar"><i style="width:${pct}%"></i></div><p><b>${ar(pct)}٪</b> · ${msg}</p><p class="muted">أجبتِ عن ${ar(answered)} سؤال · أخطأتِ في ${ar(miss.length)}</p>
+  <div class="row" style="justify-content:center">${miss.length?`<button class="btn" onclick="resolveMissed()">🔁 أعيدي حل الأخطاء</button>`:''}<button class="btn sec" onclick="reviewHome()">📕 بنك المراجعة</button><button class="btn sec" onclick="S.session=null;save();home()">الرئيسية</button></div></div>
+  ${miss.length?`<div class="card"><h2>الأسئلة التي أخطأتِ فيها</h2>${miss.map(q=>missHtml(q,s.answers[q.id])).join('')}</div>`:'<div class="card center">لا توجد أخطاء. 🎉</div>'}`;
+  window.scrollTo(0,0);
+}
+function missHtml(q,chosen){
+  return `<div class="miss"><div><b>${esc(q.q)}</b></div>${chosen!==undefined?`<div style="color:var(--bad)">إجابتك: ${esc(q.o[chosen])}</div>`:''}<div class="a">الصحيح: ${esc(q.o[q.a])}</div><div>${esc(q.e)}</div><div class="muted">📖 صفحة ${ar(q.p)}${q.m?' · 💡 '+esc(q.m):''}</div></div>`}
+function resolveMissed(){const s=S.session;newSession({mode:'shuffle',ids:shuf(s.missed),label:'إعادة حل الأخطاء',review:true})}
+
+let rvFilter=0;
+function clearBank(){S.wrong=S.wrong.filter(id=>rvFilter&&Q[id].ch!==rvFilter);save();reviewHome()}
+function reviewHome(){
+  closeModal();
+  const all=S.wrong.map(id=>Q[id]).filter(Boolean);
+  const list=all.filter(q=>!rvFilter||q.ch===rvFilter);
+  const chs=DATA.filter(c=>c.qs.length);
+  app.innerHTML=`<div class="card"><h2>📕 بنك المراجعة <span class="badge">${ar(all.length)}</span></h2><p class="muted">كل سؤال أخطأتِ فيه يظهر هنا. يخرج السؤال من البنك عندما تجيبين عنه صحيحاً أثناء حل البنك.</p>
+  <div class="chips"><button class="chip ${rvFilter===0?'on':''}" onclick="rvFilter=0;reviewHome()">كل الفصول</button>${chs.map(c=>`<button class="chip ${rvFilter===c.n?'on':''}" onclick="rvFilter=${c.n};reviewHome()">الفصل ${ar(c.n)}</button>`).join('')}</div>
+  <div class="row"><button class="btn" ${list.length?'':'disabled'} onclick="solveBank()">▶ حل ${ar(list.length)} سؤال</button><button class="btn sec" ${list.length?'':'disabled'} onclick="clearBank()">تفريغ ${rvFilter?'الفصل':'البنك'}</button><button class="btn sec" onclick="goHome()">رجوع</button></div></div>
+  ${list.length?`<div class="card">${list.map(q=>missHtml(q)).join('')}</div>`:'<div class="card center">البنك فارغ. 🎉</div>'}`;
+}
+function solveBank(){const ids=S.wrong.filter(id=>Q[id]&&(!rvFilter||Q[id].ch===rvFilter));newSession({mode:'shuffle',ids:shuf(ids),label:'حل بنك المراجعة',review:true})}
+
+document.addEventListener('keydown',e=>{
+  const s=S.session;if(!s||s.done||!document.querySelector('.opt'))return;
+  const id=curId();
+  if(['1','2','3','4'].includes(e.key)&&s.answers[id]===undefined){pick(s.order[id][+e.key-1])}
+  else if(e.key==='Enter'&&s.answers[id]!==undefined){next()}
+});
+applyTheme();
+home();
+if(S.session&&!S.session.done)askResume();
+</script>
 </body>
 </html>
